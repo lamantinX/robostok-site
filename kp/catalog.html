@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="robots" content="noindex, nofollow, noarchive"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Коммерческое предложение · РОБОСТОК</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              main: '#20313A',
+              teal: '#2F6F68',
+              tealDark: '#22524D',
+              tealLight: '#A9DCD3',
+              peach: '#F7D2B9',
+              bg: '#F7F6F2',
+              card: '#FFFFFF',
+              border: '#E3E8E5',
+              muted: '#61727C'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #F7F6F2;
+      --text-main: #20313A;
+      --accent-teal: #2F6F68;
+    }
+    body {
+      background-color: #F7F6F2;
+      color: #20313A;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .editable-field {
+      border-bottom: 1px dashed #A9DCD3;
+      transition: all 0.2s;
+    }
+    .editable-field:hover, .editable-field:focus {
+      background-color: #FFFFFF;
+      border-bottom-color: #2F6F68;
+      outline: none;
+    }
+    .price-input {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+    
+    /* Print Optimizations */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 10pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #E3E8E5 !important;
+      }
+      .page-break-avoid {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .page-break-after {
+        page-break-after: always;
+        break-after: always;
+      }
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+      }
+      input, textarea {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+    }
+  
+    /* Client Mode & Screenshot Optimizations */
+    body.client-mode {
+      background-color: #F7F6F2;
+    }
+    body.client-mode header.no-print {
+      display: none !important;
+    }
+    body.client-mode .manager-only {
+      display: none !important;
+    }
+    body.client-mode .editable-field {
+      border-bottom: none !important;
+      background: transparent !important;
+    }
+    body.client-mode #installCost,
+    body.client-mode #materialsCost,
+    body.client-mode #discountValue {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      pointer-events: none !important;
+    }
+    body.client-mode .page-break-avoid {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-6 lg:px-8">
+
+  <!-- TOP MANAGEMENT TOOLBAR (Hidden in Client Mode & Print) -->
+  <header class="no-print max-w-7xl mx-auto mb-6 bg-brand-main text-white p-4 sm:p-5 rounded-2xl shadow-xl">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-teal flex items-center justify-center font-extrabold text-brand-tealLight text-xl shadow-inner">
+          ⚡
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight flex items-center gap-2">
+            РОБОСТОК <span class="text-xs bg-brand-teal px-2.5 py-0.5 rounded-full text-brand-tealLight font-mono">Инженерный КП v3.0</span>
+          </h1>
+          <p class="text-xs text-slate-300">Каталог оборудования 2026 · Deye, LiFePO4, PECRON & LONGi Hi-MO X10</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Currency switch -->
+        <div class="bg-slate-800/80 p-1 rounded-xl flex items-center border border-slate-700 text-xs font-semibold">
+          <button id="btnCurRub" onclick="setCurrency('RUB')" class="px-2.5 py-1.5 rounded-lg bg-brand-teal text-white shadow">₽ Рубли</button>
+          <button id="btnCurCny" onclick="setCurrency('CNY')" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white">¥ 1688 (CNY)</button>
+        </div>
+
+        <!-- Mode switch -->
+        <button id="btnToggleMode" onclick="toggleClientMode()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+          <span id="modeIcon">👁️</span> <span id="modeText">Режим клиента</span>
+        </button>
+
+        <!-- Print / PDF -->
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+          🖨️ Печать / PDF
+        </button>
+
+        <!-- Copy for Telegram -->
+        <button onclick="copyTgSummary()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+          📱 В Telegram
+        </button>
+
+        <!-- Reset -->
+        <button onclick="resetPrices()" title="Сбросить все цены и количества" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-400 hover:text-red-400 transition">
+          🔄
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Presets -->
+    <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center gap-2 text-xs">
+      <span class="text-slate-400 font-medium mr-1">Готовые комплекты:</span>
+      <button onclick="applyPreset('flagship_16')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-brand-teal text-slate-200 hover:text-white transition">
+        ⭐ 3 фазы: 10 кВт + 16 кВт·ч FENGCHCELL V3 (Флагман)
+      </button>
+      <button onclick="applyPreset('deye_rw16')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-brand-teal text-slate-200 hover:text-white transition">
+        👑 Монобренд Deye 16 кВт·ч: SUN-10K + RW-F16
+      </button>
+      <button onclick="applyPreset('ultra_20k')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-brand-teal text-slate-200 hover:text-white transition">
+        🚀 Ультра 20 кВт: Deye SUN-20K + 20 кВт·ч EBOOM + 12 ФЭМ LONGi
+      </button>
+      <button onclick="applyPreset('optimum_10')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-brand-teal text-slate-200 hover:text-white transition">
+        🎯 3 фазы: 10 кВт + 10 кВт·ч EBOOM (Оптимум)
+      </button>
+      <button onclick="applyPreset('single_16k')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-brand-teal text-slate-200 hover:text-white transition">
+        🔥 1 фаза МАКС: Deye 16 кВт + 16 кВт·ч V3
+      </button>
+      <button onclick="applyPreset('single_5')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-brand-teal text-slate-200 hover:text-white transition">
+        💡 1 фаза: 6 кВт + 5 кВт·ч EBOOM
+      </button>
+      <button onclick="applyPreset('mobile_solar')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-brand-teal text-slate-200 hover:text-white transition">
+        🧳 Мобильная станция PECRON F5000 + 2 ФЭМ
+      </button>
+      <button onclick="applyPreset('show_all')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-brand-teal text-slate-200 hover:text-white transition">
+        📦 Весь каталог
+      </button>
+      <button onclick="applyPreset('clear_all')" class="px-2.5 py-1 rounded-lg bg-red-900/60 hover:bg-red-800 text-red-200 hover:text-white transition">
+        🧹 Очистить
+      </button>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2 text-xs">
+      <span class="text-slate-400 font-medium mr-1">Фильтр по типу:</span>
+      <button onclick="filterCategory('all')" id="tab-all" class="cat-tab px-3 py-1 rounded-lg bg-brand-teal text-white font-bold transition">
+        Все позиции (15)
+      </button>
+      <button onclick="filterCategory('inverter')" id="tab-inverter" class="cat-tab px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
+        ⚡ Инверторы Deye (4)
+      </button>
+      <button onclick="filterCategory('battery')" id="tab-battery" class="cat-tab px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
+        🔋 Аккумуляторы LiFePO4 (9)
+      </button>
+      <button onclick="filterCategory('solar')" id="tab-solar" class="cat-tab px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
+        ☀️ Солнечные панели LONGi (1)
+      </button>
+      <button onclick="filterCategory('portable')" id="tab-portable" class="cat-tab px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
+        🧳 Мобильные станции PECRON (1)
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN PROPOSAL CONTAINER -->
+  <main class="max-w-7xl mx-auto">
+    
+    <!-- PROPOSAL HEADER / CLIENT INFO SHEET -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 mb-8 border border-brand-border shadow-sm print-shadow-none page-break-avoid">
+      <div class="flex flex-wrap items-start justify-between gap-6 border-b border-brand-border pb-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl font-black tracking-tight text-brand-main">РОБОСТОК</span>
+            <span class="text-xs bg-brand-bg text-brand-teal font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-brand-tealLight">
+              Инженерная энергобезопасность
+            </span>
+          </div>
+          <p class="text-sm text-brand-muted">Проектирование и поставка систем бесперебойного и солнечного питания</p>
+          <div class="text-xs text-brand-main font-medium flex flex-wrap gap-x-4 gap-y-1 pt-1">
+            <span>📞 +7 985 674 75 74</span>
+            <span>💬 Telegram: @killa_xx</span>
+            <span>🌐 robostok.ru</span>
+          </div>
+        </div>
+
+        <!-- Document Details -->
+        <div class="text-left sm:text-right space-y-1">
+          <div class="text-xs uppercase font-bold text-brand-muted tracking-wider">Коммерческое предложение</div>
+          <div class="text-xl sm:text-2xl font-black font-mono text-brand-teal" id="docNumber" contenteditable="true">№ КП-2026-0915</div>
+          <div class="text-xs text-brand-muted">
+            Дата: <span id="docDate" contenteditable="true" class="editable-field font-semibold text-brand-main">15 сентября 2026 г.</span>
+          </div>
+          <div class="text-xs text-brand-muted">
+            Срок действия цен: <span class="font-semibold text-emerald-700">14 дней</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client & Object metadata -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6 text-sm">
+        <div class="bg-brand-bg rounded-2xl p-4 border border-brand-border">
+          <div class="text-xs font-bold uppercase text-brand-muted mb-1">Заказчик / Контактное лицо</div>
+          <div id="clientName" contenteditable="true" class="font-bold text-base text-brand-main editable-field">
+            Частный Заказчик (Иван Сергеевич)
+          </div>
+          <div id="clientPhone" contenteditable="true" class="text-xs text-brand-muted mt-1 editable-field">
+            Телефон / Связь: +7 (___) ___-__-__ · Telegram
+          </div>
+        </div>
+
+        <div class="bg-brand-bg rounded-2xl p-4 border border-brand-border">
+          <div class="text-xs font-bold uppercase text-brand-muted mb-1">Объект и инженерные параметры ввода</div>
+          <div id="clientObject" contenteditable="true" class="font-bold text-base text-brand-main editable-field">
+            Коттедж 280 м² · Ввод 3 фазы 380В (Автомат 25А) · Защита всего дома
+          </div>
+          <div id="clientLoads" contenteditable="true" class="text-xs text-brand-muted mt-1 editable-field">
+            Критичные потребители: Котёл отопления, насос скважины, септик, холодильники, свет, интернет
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT CATALOG & ITEMS -->
+    <div class="space-y-6" id="productsContainer">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- COMMERCIAL SUMMARY & CALCULATION BLOCK -->
+    <section class="mt-8 bg-brand-main text-white rounded-3xl p-6 sm:p-10 shadow-2xl print-shadow-none page-break-avoid">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="flex items-center justify-between border-b border-slate-700 pb-5 mb-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Итоговый расчет спецификации</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Все выбранные позиции комплекта с учетом монтажа и пусконаладки</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-mono text-brand-tealLight uppercase bg-slate-800 px-3 py-1 rounded-full">
+              Оплата 50 / 50 по акту сдачи
+            </span>
+          </div>
+        </div>
+
+        <!-- Dynamic Items Table in Summary -->
+        <div class="overflow-x-auto mb-6">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="text-slate-400 border-b border-slate-800">
+                <th class="py-2.5 font-semibold">Позиция спецификации</th>
+                <th class="py-2.5 font-semibold text-center w-20">Кол-во</th>
+                <th class="py-2.5 font-semibold text-right w-36">Цена за ед.</th>
+                <th class="py-2.5 font-semibold text-right w-36">Сумма</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody" class="divide-y divide-slate-800 font-mono">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Additional Services & Works (Editable) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 py-4 border-t border-slate-800 text-xs sm:text-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between bg-slate-800/60 p-3 rounded-xl border border-slate-700">
+              <div>
+                <div class="font-bold text-slate-200">Монтаж и пусконаладка под ключ</div>
+                <div class="text-xs text-slate-400">Установка оборудования, замер нагрузок, синхронизация по шине CAN</div>
+              </div>
+              <div class="flex items-center gap-1 font-mono">
+                <input type="number" id="installCost" value="25000" oninput="updateCalculations()" class="w-24 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-right text-brand-tealLight font-bold"/>
+                <span class="curSymbol">₽</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-800/60 p-3 rounded-xl border border-slate-700">
+              <div>
+                <div class="font-bold text-slate-200">Электромонтажные материалы и щит защиты</div>
+                <div class="text-xs text-slate-400">Кабели 25–35 мм², наконечники, DC-автоматы, предохранители</div>
+              </div>
+              <div class="flex items-center gap-1 font-mono">
+                <input type="number" id="materialsCost" value="18000" oninput="updateCalculations()" class="w-24 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-right text-brand-tealLight font-bold"/>
+                <span class="curSymbol">₽</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between bg-slate-800/60 p-3 rounded-xl border border-slate-700">
+              <div>
+                <div class="font-bold text-slate-200">Скидка на комплект</div>
+                <div class="text-xs text-slate-400">Специальное согласование для объекта</div>
+              </div>
+              <div class="flex items-center gap-1 font-mono">
+                <input type="number" id="discountValue" value="0" oninput="updateCalculations()" class="w-24 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-right text-amber-400 font-bold"/>
+                <span class="curSymbol">₽</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-700/60 text-xs text-slate-300">
+              <span class="text-brand-tealLight font-bold">✓ Инженерный протокол РОБОСТОК:</span>
+              замер пусковых токов токоизмерительными клещами перед пуском, настройка балансировки ячеек и обучение пользованию системой.
+            </div>
+          </div>
+        </div>
+
+        <!-- TOTAL HERO BOX -->
+        <div class="mt-6 pt-6 border-t-2 border-brand-teal flex flex-wrap items-center justify-between gap-6">
+          <div>
+            <div class="text-xs uppercase font-bold text-slate-400 tracking-wider">Итоговая стоимость проекта под ключ:</div>
+            <div class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-mono text-brand-tealLight mt-1" id="totalAmountText">
+              0 ₽
+            </div>
+            <div class="text-xs text-slate-400 mt-1">
+              Включая оборудование, сертифицированные DC/AC защитные модули и пусконаладку.
+            </div>
+          </div>
+
+          <div class="text-left sm:text-right space-y-2 no-print">
+            <button onclick="window.print()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-brand-teal hover:bg-brand-tealDark text-white font-bold text-sm shadow-xl transition flex items-center justify-center gap-2">
+              <span>📄</span> Распечатать / Сохранить в PDF
+            </button>
+            <div class="text-[11px] text-slate-400">
+              Форматирование адаптировано под аккуратные листы А4
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYMENT & WARRANTY GUARANTEE -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-300 pt-6 border-t border-slate-800">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg text-brand-tealLight">🛡️</span>
+            <div>
+              <div class="font-bold text-white mb-0.5">Официальная гарантия</div>
+              <div>5 лет на инверторы Deye, до 8000 циклов на аккумуляторы LiFePO4, 30 лет на ФЭМ LONGi.</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg text-brand-tealLight">🤝</span>
+            <div>
+              <div class="font-bold text-white mb-0.5">Порядок расчетов</div>
+              <div>50% аванс на закупку и бронирование, 50% после проверки и сдачи в работу.</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg text-brand-tealLight">⚡</span>
+            <div>
+              <div class="font-bold text-white mb-0.5">Инженерная поддержка</div>
+              <div>Прямой контакт с инженером-диагностом, оперативная замена и сервисный резерв.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRINT FOOTER (Visible only on print) -->
+    <footer class="mt-10 pt-6 border-t border-slate-300 text-xs text-slate-500 hidden print:block">
+      <div class="flex justify-between items-end">
+        <div>
+          <div class="font-bold text-slate-800">РОБОСТОК · Автономное энергоснабжение</div>
+          <div>ИП Орлов Д.В. · ИНН 930901079909</div>
+          <div>Телефон: +7 985 674 75 74 · Telegram: @killa_xx</div>
+        </div>
+        <div class="text-right">
+          <div>Подпись ответственного инженера: ________________ / Орлов Д.В. /</div>
+          <div class="mt-2 text-[10px] text-slate-400">Документ сгенерирован автоматически системой РОБОСТОК</div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // DATA SOURCE (14 PRODUCTS)
+    const PRODUCTS = [
+  {
+    "id": "deye_sun_10k",
+    "category": "inverter",
+    "categoryName": "Гибридный инвертор",
+    "name": "Гибридный трехфазный инвертор Deye SUN-10K-SG04LP3-EU",
+    "badge": "Флагман 3 фазы",
+    "badgeColor": "teal",
+    "power": "10 кВт (пик 20 кВт)",
+    "voltage": "380 / 400 В (3 фазы)",
+    "batteryType": "Низковольтные 40–60 В (LiFePO4 / AGM)",
+    "efficiency": "КПД 97.6% · MPPT 99.9%",
+    "warranty": "5 лет официальной гарантии Deye",
+    "specs": [
+      "Номинальная мощность: 10 000 Вт (3 фазы, 380/400В)",
+      "Пиковая мощность: 20 000 Вт (10 секунд для пусковых токов)",
+      "2 независимых трекера MPPT (до 13 000 Вт солнечных панелей)",
+      "Максимальный ток заряда/разряда АКБ: 210 А",
+      "Поддержка несимметричной нагрузки по фазам до 50%",
+      "Время переключения на резерв: менее 4 мс (онлайн ИБП)",
+      "Встроенный цветной сенсорный LCD-дисплей + Wi-Fi логгер",
+      "Степень защиты: IP65 (уличный и внутренний монтаж)"
+    ],
+    "image": "images/deye_sun_10k.png",
+    "priceRub": 247233,
+    "priceCny": 10363,
+    "defaultQty": 1,
+    "desc": "Премиальный трехфазный гибрид для загородных домов. Питает весь дом, балансирует фазы и мгновенно перехватывает нагрузку при отключении сети без моргания света."
+  },
+  {
+    "id": "deye_sun_6k",
+    "category": "inverter",
+    "categoryName": "Гибридный инвертор",
+    "name": "Гибридный однофазный инвертор Deye SUN-6K-SG03LP1-EU",
+    "badge": "Хит 1 фаза",
+    "badgeColor": "teal",
+    "power": "6 кВт (пик 12 кВт)",
+    "voltage": "220 / 230 В (1 фаза)",
+    "batteryType": "Низковольтные 40–60 В (LiFePO4 / AGM)",
+    "efficiency": "КПД 97.6% · MPPT 99.9%",
+    "warranty": "5 лет официальной гарантии Deye",
+    "specs": [
+      "Номинальная мощность: 6 000 Вт (1 фаза, 220/230В)",
+      "Пиковая мощность: 12 000 Вт (10 секунд)",
+      "2 трекера MPPT (до 7 800 Вт солнечных панелей)",
+      "Максимальный ток заряда/разряда АКБ: 135 А",
+      "Мгновенный ввод резерва (UPS режим <4 мс)",
+      "Прямое управление запуском генератора (сухие контакты)",
+      "Цветной сенсорный экран с визуализацией потоков энергии",
+      "Степень защиты: IP65"
+    ],
+    "image": "images/deye_sun_6k.png",
+    "priceRub": 163590,
+    "priceCny": 6800,
+    "defaultQty": 0,
+    "desc": "Золотой стандарт однофазного резерва. Легко тянет насосную станцию, холодильники, свет, котёл и кондиционер."
+  },
+  {
+    "id": "deye_sun_16k",
+    "category": "inverter",
+    "categoryName": "Гибридный инвертор",
+    "name": "Однофазный гибридный инвертор Deye SUN-16K-SG01LP1-EU",
+    "badge": "Монстр 1 фаза 16 кВт",
+    "badgeColor": "emerald",
+    "power": "16 кВт (пик 32 кВт)",
+    "voltage": "220 / 230 В (1 фаза, ток до 70А / байпас 100А)",
+    "batteryType": "Низковольтные 40–60 В (LiFePO4 / 48В)",
+    "efficiency": "КПД 97.6% · 3 трекера MPPT",
+    "warranty": "5 лет официальной гарантии Deye",
+    "specs": [
+      "Самый мощный однофазный гибридный инвертор на рынке: 16 000 Вт номинала на одну фазу 220В!",
+      "Пиковая пусковая мощность: 32 000 Вт (тянет любые пусковые токи станков, насосов и мощных плит)",
+      "Работает со стандартными доступными 48В низковольтными аккумуляторами LiFePO4",
+      "Ток заряда/разряда батареи: до 290 А (мгновенная отдача до 15 кВт мощности от аккумуляторов)",
+      "3 независимых трекера MPPT (подключение до 20 800 Вт солнечных панелей)",
+      "Входной байпас сети до 100 А (пропускная способность до 23 кВт мощности)",
+      "Цветной сенсорный LCD-дисплей, класс защиты корпуса IP65"
+    ],
+    "image": "images/deye_sun_16k.png",
+    "priceRub": 324450,
+    "priceCny": 13500,
+    "defaultQty": 0,
+    "desc": "Ультимативное решение для домов со старым или мощным однофазным вводом 220В. Позволяет закрыть потребности всего дома на 16 кВт без перекосов фаз и дорогой трёхфазной переделки."
+  },
+  {
+    "id": "deye_sun_20k",
+    "category": "inverter",
+    "categoryName": "Гибридный инвертор",
+    "name": "Трехфазный гибридный инвертор Deye SUN-20K-SG05LP3-EU-SM2",
+    "badge": "Ультрамощность 20 кВт (48V LV)",
+    "badgeColor": "emerald",
+    "power": "20 кВт (пик 40 кВт)",
+    "voltage": "380 / 400 В (3 фазы)",
+    "batteryType": "Низковольтные 40–60 В (LiFePO4)",
+    "efficiency": "КПД 97.6% · 100% небаланс фаз",
+    "warranty": "5 лет гарантии Deye",
+    "specs": [
+      "Редчайший на рынке трехфазный гибрид 20 кВт, работающий со стандартными 48В батареями!",
+      "Ток заряда/разряда батареи: рекордные 350 А (до 18 кВт отдачи из АКБ)",
+      "100% несимметричная нагрузка на каждую фазу (до 50% номинала на одну фазу)",
+      "2 трекера MPPT (4 стринга, подключение до 26 000 Вт солнечных панелей)",
+      "Параллельное масштабирование до 10 инверторов в единую сеть",
+      "Поддержка прямого управления запуском дизель/бензогенератора",
+      "Степень защиты корпуса IP65"
+    ],
+    "image": "images/deye_sun_20k.png",
+    "priceRub": 427350,
+    "priceCny": 18400,
+    "defaultQty": 0,
+    "desc": "Ультимативное промышленное решение для больших резиденций, усадеб и коммерческих объектов. Позволяет питать сверхмощные нагрузки от доступных 48-вольтовых аккумуляторов."
+  },
+  {
+    "id": "eboom_5kwh",
+    "category": "battery",
+    "categoryName": "Накопитель энергии",
+    "name": "Настенный аккумулятор LiFePO4 EBOOM 51.2V 100Ah (16S)",
+    "badge": "Эконом 5 кВт·ч",
+    "badgeColor": "blue",
+    "power": "5.12 кВт·ч (100 А·ч)",
+    "voltage": "51.2 В (схема 16S1P)",
+    "batteryType": "LiFePO4 (Grade A ячейки)",
+    "efficiency": "6 000 циклов (DOD 80%)",
+    "warranty": "3 года гарантии",
+    "specs": [
+      "Энергоёмкость: 5 120 Вт·ч (51.2V × 100Ah)",
+      "Схема сборки: 16S1P (честное напряжение 51.2В)",
+      "Непрерывный ток заряда/разряда: 100 А (5.1 кВт мощности)",
+      "Интеллектуальная BMS с защитой от КЗ, перегрузок и перезаряда",
+      "Порты связи: CAN / RS485 (совместимость с Deye, Solis, Luxpower)",
+      "Настенный компактный монтаж (толщина всего 16 см)",
+      "Вес блока: 45 кг"
+    ],
+    "image": "images/eboom_5kwh.png",
+    "priceRub": 112350,
+    "priceCny": 3700,
+    "defaultQty": 0,
+    "desc": "Доступный настенный моноблок на 5 кВт·ч. Идеально для питания газового котла, циркуляционных насосов, освещения и роутера до 20–24 часов."
+  },
+  {
+    "id": "deye_se_g51",
+    "category": "battery",
+    "categoryName": "Накопитель энергии",
+    "name": "Модульный аккумулятор Deye SE-G5.1 Pro (5.12 кВт·ч)",
+    "badge": "Премиум Deye 5 кВт·ч",
+    "badgeColor": "purple",
+    "power": "5.12 кВт·ч (100 А·ч)",
+    "voltage": "51.2 В (схема 16S)",
+    "batteryType": "LiFePO4 (без кобальта, безопасно)",
+    "efficiency": "6 000+ циклов (DOD 90%)",
+    "warranty": "5–10 лет фирменной гарантии Deye",
+    "specs": [
+      "Полезная ёмкость: 4.6 кВт·ч (при 90% DOD)",
+      "Фирменный Deye BMS: идеальная синхронизация по шине CAN",
+      "Модульный конструктив: установка в стойку 19″ или на стену",
+      "Масштабирование: параллельное подключение до 64 модулей (327 кВт·ч)",
+      "Индикация SOC на передней панели, автоматическая адресация",
+      "USB-порт для обновления прошивок и удалённой диагностики",
+      "Вес блока: 44 кг"
+    ],
+    "image": "images/deye_se_g51.png",
+    "priceRub": 156660,
+    "priceCny": 4700,
+    "defaultQty": 0,
+    "desc": "Оригинальный модуль Deye для тех, кто строит монобрендовую систему без риска несовместимости протоколов связи."
+  },
+  {
+    "id": "eboom_10kwh",
+    "category": "battery",
+    "categoryName": "Накопитель энергии",
+    "name": "Настенный аккумулятор LiFePO4 EBOOM 51.2V 200Ah (16S)",
+    "badge": "Оптимум 10 кВт·ч",
+    "badgeColor": "blue",
+    "power": "10.24 кВт·ч (200 А·ч)",
+    "voltage": "51.2 В (схема 16S1P)",
+    "batteryType": "LiFePO4 (Grade A)",
+    "efficiency": "6 000 циклов (DOD 80%)",
+    "warranty": "3 года гарантии",
+    "specs": [
+      "Энергоёмкость: 10 240 Вт·ч (честные 10.24 кВт·ч)",
+      "Схема сборки: 16S1P (номинал 51.2В)",
+      "Непрерывный рабочий ток: 150 А (до 7.6 кВт постоянной мощности)",
+      "LCD-экран на передней панели с отображением вольтажа ячеек и емкости",
+      "Встроенный защитный DC-автомат",
+      "Протоколы CAN / RS485 для прямой связи с инвертором",
+      "Вес: ~85 кг"
+    ],
+    "image": "images/eboom_10kwh.png",
+    "priceRub": 186270,
+    "priceCny": 5900,
+    "defaultQty": 0,
+    "desc": "Самый сбалансированный настенный моноблок на 10 кВт·ч. Покрывает сутки полноценной жизни среднего загородного дома."
+  },
+  {
+    "id": "deye_rw_f10",
+    "category": "battery",
+    "categoryName": "Накопитель энергии",
+    "name": "Настенный моноблок Deye RW-F10.6 (10.4 кВт·ч)",
+    "badge": "Премиум Deye 10 кВт·ч",
+    "badgeColor": "purple",
+    "power": "10.4 кВт·ч (208 А·ч)",
+    "voltage": "51.2 В (схема 16S)",
+    "batteryType": "LiFePO4 (Deye Original)",
+    "efficiency": "6 000+ циклов",
+    "warranty": "5 лет гарантии",
+    "specs": [
+      "Номинальная энергия: 10.4 кВт·ч",
+      "Длительный ток заряда/разряда: 150 А (пик 200 А)",
+      "Встроенный двухполюсный DC-выключатель Deye",
+      "Сверхтонкий премиальный корпус со светодиодной полосой статуса",
+      "Нативная интеграция в приложение Deye Cloud (мониторинг со смартфона)",
+      "Поддержка параллельного каскадирования до 32 устройств",
+      "Вес: 95 кг"
+    ],
+    "image": "images/deye_rw_f10.png",
+    "priceRub": 268800,
+    "priceCny": 9500,
+    "defaultQty": 0,
+    "desc": "Премиальный дизайнерский моноблок Deye. В интерьере котельной смотрится как Tesla Powerwall, работает безупречно."
+  },
+  {
+    "id": "fengchcell_v3",
+    "category": "battery",
+    "categoryName": "Накопитель энергии",
+    "name": "Мобильный накопитель FENGCHCELL V3 314Ah (16.08 кВт·ч)",
+    "badge": "Выбор инженера №1",
+    "badgeColor": "emerald",
+    "power": "16.08 кВт·ч (314 А·ч)",
+    "voltage": "51.2 В (схема 16S1P)",
+    "batteryType": "Новое поколение 314Ah (CATL/EVE Grade A)",
+    "efficiency": "8 000 циклов (рекорд надежности)",
+    "warranty": "5 лет гарантии фабрики",
+    "specs": [
+      "Реальная ёмкость: 16 077 Вт·ч (51.2 В × 314 А·ч)",
+      "Рекордный ресурс: 8 000 циклов (более 20 лет службы)",
+      "Сверхмощная BMS: длительный ток 200 А (тянет 10.2 кВт нагрузки!)",
+      "Форм-фактор: вертикальный стальной шкаф на 4 промышленных роликах",
+      "Не требует сверления стен: легко закатывается и перемещается при весе 137 кг",
+      "Большой цветной сенсорный дисплей мониторинга побаночного напряжения",
+      "Поддержка протоколов Deye, Pylontech, Growatt, Victron по CAN/RS485",
+      "Габариты: 440 × 260 × 852 мм"
+    ],
+    "image": "images/fengchcell_v3.png",
+    "priceRub": 282030,
+    "priceCny": 8780,
+    "defaultQty": 1,
+    "desc": "Лучшая рабочая машина для загородного дома. Огромная ёмкость 16 кВт·ч, ячейки 314Ah нового поколения, ток 200А и мобильность на колёсиках."
+  },
+  {
+    "id": "deye_rw_f16",
+    "category": "battery",
+    "categoryName": "Накопитель энергии",
+    "name": "Оригинальный моноблок Deye RW-F16 314Ah (16.08 кВт·ч)",
+    "badge": "Премиум Deye 16 кВт·ч",
+    "badgeColor": "purple",
+    "power": "16.08 кВт·ч (314 А·ч)",
+    "voltage": "51.2 В (схема 16S1P)",
+    "batteryType": "LiFePO4 (Deye Original Certified)",
+    "efficiency": "6 000+ циклов (DOD 90%)",
+    "warranty": "5–10 лет официальной гарантии Deye",
+    "specs": [
+      "Номинальная емкость: 16.08 кВт·ч (полезная 14.4 кВт·ч при 90% DOD)",
+      "Фирменный Deye BMS с автоматическим распознаванием инверторами Deye",
+      "Непрерывный ток: 160 А (пиковый ток 300 А до 10 секунд)",
+      "Встроенный DC-автомат защиты Deye 2P на передней панели",
+      "Премиальный монолитный корпус: настенный или напольный монтаж",
+      "Масштабирование до 32 блоков в единую систему (до 512 кВт·ч)",
+      "Вес: 122 кг"
+    ],
+    "image": "images/deye_rw_f16.png",
+    "priceRub": 357000,
+    "priceCny": 12800,
+    "defaultQty": 0,
+    "desc": "Флагманский заводской моноблок Deye на ячейках 314Ah. Абсолютная совместимость с инверторами Deye, встроенный автомат и официальная мировая гарантия."
+  },
+  {
+    "id": "xingaomei_300",
+    "category": "battery",
+    "categoryName": "Накопитель энергии",
+    "name": "Напольный стальной шкаф Xingaomei XAM-EU 300 (15.36 кВт·ч)",
+    "badge": "Стальной шкаф 15 кВт·ч",
+    "badgeColor": "blue",
+    "power": "15.36 кВт·ч (300 А·ч)",
+    "voltage": "51.2 В (схема 16S)",
+    "batteryType": "LiFePO4 (Стальной корпус)",
+    "efficiency": "6 000 циклов",
+    "warranty": "3 года гарантии",
+    "specs": [
+      "Емкость: 15 360 Вт·ч (51.2В × 300Ah, 16S)",
+      "Прочный стальной корпус напольного базирования (415 × 270 × 797 мм)",
+      "Рабочий диапазон температур: заряд 0..+60°C, разряд -20..+60°C",
+      "Интерфейсы связи: CAN & RS485 для сопряжения с популярными инверторами",
+      "Вес нетто: 115 кг, брутто: 130 кг"
+    ],
+    "image": "images/xingaomei_300.png",
+    "priceRub": 248850,
+    "priceCny": 7800,
+    "defaultQty": 0,
+    "desc": "Надежный напольный шкаф в жестком стальном корпусе. Защищает аккумуляторы от внешних воздействий в котельной или гараже."
+  },
+  {
+    "id": "eboom_15kwh",
+    "category": "battery",
+    "categoryName": "Накопитель энергии",
+    "name": "Настенный аккумулятор LiFePO4 EBOOM 51.2V 300Ah (15.36 кВт·ч)",
+    "badge": "Эконом 15 кВт·ч",
+    "badgeColor": "blue",
+    "power": "15.36 кВт·ч (300 А·ч)",
+    "voltage": "51.2 В (схема 16S1P)",
+    "batteryType": "LiFePO4 (Grade A)",
+    "efficiency": "6 000 циклов (DOD 80%)",
+    "warranty": "3 года гарантии",
+    "specs": [
+      "Номинальная ёмкость: 15 360 Вт·ч (51.2В × 300Ah)",
+      "Схема 16S1P (честные 51.2В, не путать с урезанными 15S)",
+      "Ток заряда/разряда: 150 А (до 7.6 кВт мощности)",
+      "Рекордно низкая стоимость за кВт·ч в настенном исполнении",
+      "Интеллектуальная BMS с защитой от перегрева и разбалансировки",
+      "Интерфейсы связи CAN / RS485 для сопряжения с инвертором",
+      "Вес: ~120 кг"
+    ],
+    "image": "images/eboom_15kwh.png",
+    "priceRub": 237300,
+    "priceCny": 7100,
+    "defaultQty": 0,
+    "desc": "Максимальная ёмкость на стене при минимальном бюджете. Выбор тех, кто хочет максимальный запас энергии за минимальные деньги."
+  },
+  {
+    "id": "eboom_20kwh",
+    "category": "battery",
+    "categoryName": "Накопитель энергии",
+    "name": "Настенный аккумулятор сверхбольшой емкости EBOOM 51.2V 400Ah (20.48 кВт·ч)",
+    "badge": "Максимум 20 кВт·ч",
+    "badgeColor": "emerald",
+    "power": "20.48 кВт·ч (400 А·ч)",
+    "voltage": "51.2 В (схема 16S1P)",
+    "batteryType": "LiFePO4 (Grade A)",
+    "efficiency": "6 000 циклов",
+    "warranty": "3 года гарантии",
+    "specs": [
+      "Рекордная емкость моноблока: 20 480 Вт·ч (51.2В × 400Ah)",
+      "Сверхмощная BMS на 200 А (постоянная нагрузка до 10.2 кВт)",
+      "Один блок полностью закрывает потребности коттеджа на 2–3 суток без сети",
+      "Цветной LCD-дисплей на передней панели с побаночной телеметрией",
+      "Порты CAN / RS485 для прямого подключения к инверторам Deye",
+      "Вес: ~170 кг (усиленный настенный монтаж на анкерную раму)"
+    ],
+    "image": "images/eboom_20kwh.png",
+    "priceRub": 331800,
+    "priceCny": 9800,
+    "defaultQty": 0,
+    "desc": "Самый емкий настенный накопитель на рынке. Более 20 кВт·ч в едином корпусе по беспрецедентно низкой цене за киловатт-час."
+  },
+  {
+    "id": "pecron_f5000",
+    "category": "portable",
+    "categoryName": "Мобильная электростанция",
+    "name": "Мобильная электростанция PECRON F5000LFP (5.12 кВт·ч / 7.2 кВт)",
+    "badge": "Мобильный резерв Plug & Play",
+    "badgeColor": "teal",
+    "power": "7.2 кВт (пик 14.4 кВт) · 5.12 кВт·ч",
+    "voltage": "220–240В чистый синус",
+    "batteryType": "LiFePO4 (EV Grade)",
+    "efficiency": "3 500+ циклов · КПД 92%",
+    "warranty": "3 года гарантии",
+    "specs": [
+      "Колоссальная мощность 7 200 Вт — запускает любые сварочные аппараты, компрессоры и мощные насосы",
+      "Встроенная батарея LiFePO4 5 120 Вт·ч (возможность расширения до 20+ кВт·ч блоками EXP)",
+      "Готовое решение Plug & Play: не требует монтажа и согласований, работает прямо из коробки",
+      "Корпус-чемодан на усиленных колесах с выдвижной телескопической ручкой (вес 52 кг)",
+      "Dual MPPT контроллер до 2 400 Вт солнечных панелей (зарядка от солнца всего за 2 часа!)",
+      "Выходы: розетки 220В, порт Anderson 50A (12В/24В), скоростной USB-C 100W PD"
+    ],
+    "image": "images/pecron_f5000.png",
+    "priceRub": 261030,
+    "priceCny": 10480,
+    "defaultQty": 0,
+    "desc": "Сверхмощная передвижная станция. Идеальна для резервирования дома без вмешательства в электрощит, выездных работ, кемпинга и аварийных бригад."
+  },
+  {
+    "id": "longi_x10",
+    "category": "solar",
+    "categoryName": "Солнечная панель (ФЭМ)",
+    "name": "ФЭМ LONGi Hi-MO X10 LR7-72HVDF (640–670 Вт, Dual-Glass)",
+    "badge": "Топ эффективность 24.8% · HPBC 2.0",
+    "badgeColor": "emerald",
+    "power": "660 Вт / панель (пик до 670 Вт)",
+    "voltage": "Vmp ~44.5 В / Voc ~53.8 В",
+    "batteryType": "N-Type HPBC 2.0 (Без шин спереди)",
+    "efficiency": "КПД 24.8% · Бифасиал до 80%",
+    "warranty": "15 лет на изделие, 30 лет на выработку",
+    "specs": [
+      "Новейшая архитектура HPBC 2.0 от мирового лидера LONGi: лицевая сторона полностью черная, без токопроводящих шин (максимальное поглощение света)",
+      "Двустороннее закаленное стекло 2.0 мм + 2.0 мм (Dual-Glass) с генерацией до +25% отраженного света с тыльной стороны",
+      "Инновационная антипылевая рама Anti-Dust Guardian: пыль, снег и осадки смываются дождем, предотвращая эффект затенения кромок",
+      "Сверхнизкая деградация: менее 1% в первый год и не более 0.35% в год на протяжении 30 лет",
+      "Высокая снеговая (5400 Па) и ветровая (2400 Па) нагрузка",
+      "Габариты: 2382 × 1134 × 30 мм, вес 33.5 кг"
+    ],
+    "image": "images/longi_x10.png",
+    "priceRub": 36855,
+    "priceCny": 550,
+    "defaultQty": 0,
+    "desc": "Самые эффективные солнечные панели 2026 года. Мощность 660 Вт с одной панели сокращает количество крепежа и площадь кровли на 20% по сравнению со старыми модулями 450-500 Вт."
+  }
+];
+
+    // STATE
+    let currentCurrency = 'RUB';
+    let isClientMode = false;
+    let selectedCategory = 'all';
+    let quantities = {};
+    let customPrices = {};
+    let customImages = {};
+
+    // Initialize state
+    PRODUCTS.forEach(p => {
+      quantities[p.id] = p.defaultQty;
+      customPrices[p.id] = {
+        RUB: p.priceRub,
+        CNY: p.priceCny
+      };
+    });
+
+    // Try load from localStorage
+    try {
+      const savedQ = localStorage.getItem('robostok_kp_q');
+      const savedP = localStorage.getItem('robostok_kp_p');
+      const savedI = localStorage.getItem('robostok_kp_images');
+      if (savedQ) quantities = Object.assign(quantities, JSON.parse(savedQ));
+      if (savedP) customPrices = Object.assign(customPrices, JSON.parse(savedP));
+      if (savedI) customImages = Object.assign(customImages, JSON.parse(savedI));
+    } catch(e) {}
+
+    function filterCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        tab.className = 'cat-tab px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition';
+      });
+      const activeTab = document.getElementById('tab-' + cat);
+      if (activeTab) activeTab.className = 'cat-tab px-3 py-1 rounded-lg bg-brand-teal text-white font-bold transition';
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        const pCat = card.getAttribute('data-category');
+        if (cat === 'all' || pCat === cat) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function handleImageUpload(id, input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          customImages[id] = e.target.result;
+          try {
+            localStorage.setItem('robostok_kp_images', JSON.stringify(customImages));
+          } catch(err) {
+            console.warn('LocalStorage full, image active in memory');
+          }
+          renderProducts();
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function promptImageUrl(id) {
+      const current = customImages[id] || '';
+      const url = prompt('Вставьте прямую ссылку на фото (URL из интернета, Авито, 1688, Telegram):', current.startsWith('data:') ? '' : current);
+      if (url !== null && url.trim() !== '') {
+        customImages[id] = url.trim();
+        try {
+          localStorage.setItem('robostok_kp_images', JSON.stringify(customImages));
+        } catch(e) {}
+        renderProducts();
+      }
+    }
+
+    function resetItemImage(id) {
+      delete customImages[id];
+      try {
+        localStorage.setItem('robostok_kp_images', JSON.stringify(customImages));
+      } catch(e) {}
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('productsContainer');
+      container.innerHTML = '';
+
+      PRODUCTS.forEach((p, index) => {
+        const qty = quantities[p.id] || 0;
+        const price = customPrices[p.id][currentCurrency];
+        const isSelected = qty > 0;
+        const curSym = currentCurrency === 'RUB' ? '₽' : '¥';
+        const hasCustomImg = !!customImages[p.id];
+        const imgSrc = customImages[p.id] || p.image;
+
+        const card = document.createElement('div');
+        card.id = `card-${p.id}`;
+        card.setAttribute('data-category', p.category);
+        if (isClientMode && !isSelected) {
+          card.style.display = 'none';
+        }
+        card.className = `product-card bg-white rounded-3xl p-5 sm:p-7 border transition-all duration-300 shadow-sm print-shadow-none page-break-avoid ${
+          isSelected ? 'border-brand-teal ring-1 ring-brand-teal' : 'border-brand-border opacity-90'
+        }`;
+
+        // Badge styling
+        const badgeBg = p.badgeColor === 'teal' ? 'bg-teal-50 text-teal-800 border-teal-200' :
+                        p.badgeColor === 'emerald' ? 'bg-emerald-50 text-emerald-800 border-emerald-300 font-bold' :
+                        p.badgeColor === 'purple' ? 'bg-purple-50 text-purple-800 border-purple-200 font-semibold' :
+                        'bg-blue-50 text-blue-800 border-blue-200';
+
+        card.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- PRODUCT IMAGE -->
+            <div class="lg:col-span-4 flex flex-col items-center justify-center bg-brand-bg rounded-2xl p-4 border border-brand-border overflow-hidden relative group">
+              <img src="${imgSrc}" alt="${p.name}" class="w-full h-56 sm:h-64 object-contain rounded-xl transition transform hover:scale-105 duration-300" loading="lazy" onerror="this.src='https://placehold.co/600x600/EEF2F1/20313A?text=${encodeURIComponent(p.name)}'"/>
+              
+              <!-- Quick Image Replacement Toolbar (Manager Mode) -->
+              <div class="mt-3 flex items-center justify-center gap-1.5 w-full no-print manager-only">
+                <input type="file" id="file-${p.id}" accept="image/*" class="hidden" onchange="handleImageUpload('${p.id}', this)"/>
+                <button onclick="document.getElementById('file-${p.id}').click()" title="Загрузить фото с устройства" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-brand-main text-[11px] font-bold border border-slate-200 flex items-center gap-1 shadow-xs transition">
+                  📷 Фото
+                </button>
+                <button onclick="promptImageUrl('${p.id}')" title="Вставить ссылку на картинку (URL)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-brand-main text-[11px] font-bold border border-slate-200 flex items-center gap-1 shadow-xs transition">
+                  🔗 Ссылка
+                </button>
+                ${hasCustomImg ? `
+                  <button onclick="resetItemImage('${p.id}')" title="Вернуть исходное фото" class="px-2 py-1 rounded-lg bg-white hover:bg-red-50 text-red-600 text-[11px] font-bold border border-red-200 shadow-xs transition">
+                    ↺ Сброс
+                  </button>
+                ` : ''}
+              </div>
+
+              <div class="mt-2 flex items-center justify-between w-full text-xs text-brand-muted px-1">
+                <span class="font-mono text-[11px]">${p.id}</span>
+                <span class="text-emerald-700 font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> В наличии</span>
+              </div>
+            </div>
+
+            <!-- PRODUCT INFO -->
+            <div class="lg:col-span-8 flex flex-col justify-between h-full space-y-4">
+              
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs px-3 py-1 rounded-full border ${badgeBg}">
+                      ${p.badge}
+                    </span>
+                    <span class="text-xs text-brand-muted uppercase tracking-wider font-semibold font-mono">
+                      ${p.categoryName}
+                    </span>
+                  </div>
+                  <span class="text-xs font-mono text-brand-muted">
+                    ${p.warranty}
+                  </span>
+                </div>
+
+                <h3 class="text-lg sm:text-xl font-black text-brand-main leading-snug">
+                  ${p.name}
+                </h3>
+                <p class="text-xs sm:text-sm text-brand-muted mt-1 leading-relaxed">
+                  ${p.desc}
+                </p>
+              </div>
+
+              <!-- 4 KEY SPEC METRICS -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono py-2">
+                <div class="bg-brand-bg p-2.5 rounded-xl border border-brand-border">
+                  <div class="text-[10px] text-brand-muted uppercase">Мощность / Емкость</div>
+                  <div class="font-bold text-brand-main text-xs sm:text-sm truncate">${p.power}</div>
+                </div>
+                <div class="bg-brand-bg p-2.5 rounded-xl border border-brand-border">
+                  <div class="text-[10px] text-brand-muted uppercase">Напряжение / Схема</div>
+                  <div class="font-bold text-brand-main text-xs sm:text-sm truncate">${p.voltage}</div>
+                </div>
+                <div class="bg-brand-bg p-2.5 rounded-xl border border-brand-border">
+                  <div class="text-[10px] text-brand-muted uppercase">Тип химии / Модуля</div>
+                  <div class="font-bold text-brand-main text-xs sm:text-sm truncate">${p.batteryType}</div>
+                </div>
+                <div class="bg-brand-bg p-2.5 rounded-xl border border-brand-border">
+                  <div class="text-[10px] text-brand-muted uppercase">Ресурс / КПД</div>
+                  <div class="font-bold text-brand-teal text-xs sm:text-sm truncate">${p.efficiency}</div>
+                </div>
+              </div>
+
+              <!-- SPECS BULLETS -->
+              <div class="bg-slate-50 rounded-2xl p-3 sm:p-4 border border-slate-200/80">
+                <div class="text-xs font-bold text-brand-main mb-2 uppercase tracking-wide">Ключевые инженерные преимущества:</div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-brand-main">
+                  ${p.specs.map(s => `<li class="flex items-start gap-1.5"><span class="text-brand-teal font-bold">✓</span> <span>${s}</span></li>`).join('')}
+                </ul>
+              </div>
+
+              <!-- PRICING & QUANTITY CONTROL BAR -->
+              <div class="pt-3 border-t border-brand-border flex flex-wrap items-center justify-between gap-4">
+                
+                <!-- Price Box -->
+                <div class="flex items-baseline gap-2">
+                  <span class="text-xs font-semibold text-brand-muted">${isClientMode ? 'Цена:' : 'Цена за ед.:'}</span>
+                  ${isClientMode ? `
+                    <div class="text-xl sm:text-2xl font-black text-brand-teal font-mono">
+                      ${price.toLocaleString('ru-RU')} <span class="text-lg">${curSym}</span>
+                      ${qty > 1 ? `<span class="text-xs text-brand-muted font-normal ml-2 font-sans">(Итого: <strong>${(price * qty).toLocaleString('ru-RU')} ${curSym}</strong>)</span>` : ''}
+                    </div>
+                  ` : `
+                    <div class="flex items-center gap-1">
+                      <input type="number" 
+                             id="price-${p.id}" 
+                             value="${price}" 
+                             oninput="updateItemPrice('${p.id}', this.value)" 
+                             class="price-input text-xl sm:text-2xl font-black text-brand-teal bg-transparent border-b border-brand-tealLight hover:border-brand-teal focus:border-brand-teal w-36 sm:w-44 px-1 py-0.5 text-right focus:outline-none"/>
+                      <span class="text-xl sm:text-2xl font-black text-brand-teal font-mono">${curSym}</span>
+                    </div>
+                  `}
+                </div>
+
+                <!-- Quantity & Add to Proposal -->
+                <div class="flex items-center gap-3">
+                  ${isClientMode ? `
+                    <div class="bg-brand-bg px-4 py-2 rounded-xl border border-brand-border font-mono text-sm font-extrabold text-brand-main">
+                      В спецификации: <span class="text-brand-teal">${qty} шт.</span>
+                    </div>
+                  ` : `
+                    ${p.category === 'solar' ? `
+                      <div class="flex items-center gap-1.5 text-xs">
+                        <button onclick="changeQty('${p.id}', 6)" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-brand-main font-bold border border-slate-200">+6 шт</button>
+                        <button onclick="changeQty('${p.id}', 12)" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-brand-main font-bold border border-slate-200">+12 шт</button>
+                      </div>
+                    ` : ''}
+
+                    <div class="flex items-center bg-brand-bg rounded-xl border border-brand-border p-1">
+                      <button onclick="changeQty('${p.id}', -1)" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 text-brand-main font-bold flex items-center justify-center shadow-xs transition">-</button>
+                      <input type="number" id="qty-${p.id}" value="${qty}" min="0" max="99" onchange="setQty('${p.id}', this.value)" class="w-12 text-center font-mono font-bold bg-transparent focus:outline-none"/>
+                      <button onclick="changeQty('${p.id}', 1)" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 text-brand-main font-bold flex items-center justify-center shadow-xs transition">+</button>
+                    </div>
+
+                    <button onclick="toggleItemInProposal('${p.id}')" class="px-4 py-2 rounded-xl font-bold text-xs transition shadow-sm flex items-center gap-1.5 ${
+                      isSelected ? 'bg-brand-teal text-white hover:bg-brand-tealDark' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                    }">
+                      ${isSelected ? '✓ В предложении' : '+ Добавить'}
+                    </button>
+                  `}
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (selectedCategory !== 'all') {
+        filterCategory(selectedCategory);
+      }
+
+      updateCalculations();
+    }
+
+    function setCurrency(cur) {
+      currentCurrency = cur;
+      document.getElementById('btnCurRub').className = cur === 'RUB' ? 'px-2.5 py-1.5 rounded-lg bg-brand-teal text-white shadow' : 'px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white';
+      document.getElementById('btnCurCny').className = cur === 'CNY' ? 'px-2.5 py-1.5 rounded-lg bg-brand-teal text-white shadow' : 'px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white';
+      
+      document.querySelectorAll('.curSymbol').forEach(el => {
+        el.textContent = cur === 'RUB' ? '₽' : '¥';
+      });
+
+      // Recalculate install/materials if switching currencies
+      if (cur === 'CNY') {
+        document.getElementById('installCost').value = Math.round(25000 / 13);
+        document.getElementById('materialsCost').value = Math.round(18000 / 13);
+      } else {
+        document.getElementById('installCost').value = 25000;
+        document.getElementById('materialsCost').value = 18000;
+      }
+
+      renderProducts();
+    }
+
+    
+    function triggerScreenshotClean() {
+      const bar = document.getElementById("floatingClientBar");
+      const toast = document.getElementById("screenshotToast");
+      if (bar) bar.style.display = "none";
+      if (toast) {
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+      }
+      setTimeout(() => {
+        if (bar && isClientMode) bar.style.display = "flex";
+      }, 7000);
+    }
+
+    document.addEventListener("click", (e) => {
+      const bar = document.getElementById("floatingClientBar");
+      if (bar && isClientMode && bar.style.display === "none" && !e.target.closest("#screenshotToast")) {
+        bar.style.display = "flex";
+      }
+    });
+
+    function toggleClientMode() {
+      isClientMode = !isClientMode;
+      document.body.classList.toggle('client-mode', isClientMode);
+
+      const text = document.getElementById('modeText');
+      const icon = document.getElementById('modeIcon');
+      const floatingBar = document.getElementById('floatingClientBar');
+
+      if (isClientMode) {
+        if (text) text.textContent = 'Режим менеджера';
+        if (icon) icon.textContent = '✏️';
+        if (floatingBar) floatingBar.classList.remove('hidden');
+        document.querySelectorAll('.product-card').forEach(card => {
+          const id = card.id.replace('card-', '');
+          if ((quantities[id] || 0) === 0) {
+            card.style.display = 'none';
+          } else {
+            card.style.display = 'block';
+          }
+        });
+      } else {
+        if (text) text.textContent = 'Режим клиента';
+        if (icon) icon.textContent = '👁️';
+        if (floatingBar) floatingBar.classList.add('hidden');
+        filterCategory(selectedCategory);
+      }
+      renderProducts();
+    }
+    }
+
+    function changeQty(id, delta) {
+      let q = (quantities[id] || 0) + delta;
+      if (q < 0) q = 0;
+      quantities[id] = q;
+      saveState();
+      renderProducts();
+    }
+
+    function setQty(id, val) {
+      let q = parseInt(val) || 0;
+      if (q < 0) q = 0;
+      quantities[id] = q;
+      saveState();
+      renderProducts();
+    }
+
+    function toggleItemInProposal(id) {
+      if ((quantities[id] || 0) > 0) {
+        quantities[id] = 0;
+      } else {
+        quantities[id] = (id === 'longi_x10' ? 6 : 1);
+      }
+      saveState();
+      renderProducts();
+    }
+
+    function updateItemPrice(id, val) {
+      const p = parseFloat(val) || 0;
+      customPrices[id][currentCurrency] = p;
+      saveState();
+      updateCalculations();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('robostok_kp_q', JSON.stringify(quantities));
+        localStorage.setItem('robostok_kp_p', JSON.stringify(customPrices));
+      } catch(e) {}
+    }
+
+    function resetPrices() {
+      if (confirm('Сбросить все цены и количества к исходным заводским?')) {
+        localStorage.removeItem('robostok_kp_q');
+        localStorage.removeItem('robostok_kp_p');
+        PRODUCTS.forEach(p => {
+          quantities[p.id] = p.defaultQty;
+          customPrices[p.id] = {
+            RUB: p.priceRub,
+            CNY: p.priceCny
+          };
+        });
+        renderProducts();
+      }
+    }
+
+    function applyPreset(presetName) {
+      // Reset all to 0
+      PRODUCTS.forEach(p => quantities[p.id] = 0);
+
+      if (presetName === 'flagship_16') {
+        quantities['deye_sun_10k'] = 1;
+        quantities['fengchcell_v3'] = 1;
+      } else if (presetName === 'deye_rw16') {
+        quantities['deye_sun_10k'] = 1;
+        quantities['deye_rw_f16'] = 1;
+      } else if (presetName === 'ultra_20k') {
+        quantities['deye_sun_20k'] = 1;
+        quantities['eboom_20kwh'] = 1;
+        quantities['longi_x10'] = 12;
+      } else if (presetName === 'optimum_10') {
+        quantities['deye_sun_10k'] = 1;
+        quantities['eboom_10kwh'] = 1;
+      } else if (presetName === 'single_16k') {
+        quantities['deye_sun_16k'] = 1;
+        quantities['fengchcell_v3'] = 1;
+      } else if (presetName === 'single_5') {
+        quantities['deye_sun_6k'] = 1;
+        quantities['eboom_5kwh'] = 1;
+      } else if (presetName === 'mobile_solar') {
+        quantities['pecron_f5000'] = 1;
+        quantities['longi_x10'] = 2;
+      } else if (presetName === 'show_all') {
+        PRODUCTS.forEach(p => quantities[p.id] = (p.category === 'solar' ? 6 : 1));
+      } else if (presetName === 'clear_all') {
+        PRODUCTS.forEach(p => quantities[p.id] = 0);
+      }
+
+      saveState();
+      renderProducts();
+    }
+
+    function updateCalculations() {
+      const summaryBody = document.getElementById('summaryTableBody');
+      summaryBody.innerHTML = '';
+
+      let equipTotal = 0;
+      let selectedItems = [];
+      const curSym = currentCurrency === 'RUB' ? '₽' : '¥';
+
+      PRODUCTS.forEach(p => {
+        const qty = quantities[p.id] || 0;
+        if (qty > 0) {
+          const price = customPrices[p.id][currentCurrency];
+          const sum = qty * price;
+          equipTotal += sum;
+          selectedItems.push({ ...p, qty, price, sum });
+
+          const row = document.createElement('tr');
+          row.className = 'hover:bg-slate-800/40 transition';
+          row.innerHTML = `
+            <td class="py-2.5">
+              <span class="font-bold text-white">${p.name}</span>
+              <span class="block text-xs text-slate-400 font-sans">${p.power} · ${p.voltage}</span>
+            </td>
+            <td class="py-2.5 text-center font-bold text-brand-tealLight">${qty} шт.</td>
+            <td class="py-2.5 text-right text-slate-300">${price.toLocaleString('ru-RU')} ${curSym}</td>
+            <td class="py-2.5 text-right font-bold text-white">${sum.toLocaleString('ru-RU')} ${curSym}</td>
+          `;
+          summaryBody.appendChild(row);
+        }
+      });
+
+      if (selectedItems.length === 0) {
+        summaryBody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400 font-sans italic">Ни одно оборудование не выбрано. Добавьте позиции из каталога выше или выберите готовый комплект.</td></tr>`;
+      }
+
+      const install = parseFloat(document.getElementById('installCost').value) || 0;
+      const materials = parseFloat(document.getElementById('materialsCost').value) || 0;
+      const discount = parseFloat(document.getElementById('discountValue').value) || 0;
+
+      const grandTotal = Math.max(0, equipTotal + install + materials - discount);
+      document.getElementById('totalAmountText').textContent = grandTotal.toLocaleString('ru-RU') + ' ' + curSym;
+    }
+
+    function copyTgSummary() {
+      const docNum = document.getElementById('docNumber').innerText.trim();
+      const client = document.getElementById('clientName').innerText.trim();
+      const obj = document.getElementById('clientObject').innerText.trim();
+      const total = document.getElementById('totalAmountText').innerText.trim();
+      const curSym = currentCurrency === 'RUB' ? '₽' : '¥';
+
+      let lines = [
+        `⚡ *КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ РОБОСТОК* (${docNum})`,
+        `👤 *Заказчик:* ${client}`,
+        `📍 *Объект:* ${obj}`,
+        ``,
+        `📋 *Состав оборудования спецификации:*`
+      ];
+
+      let hasItems = false;
+      PRODUCTS.forEach(p => {
+        const q = quantities[p.id] || 0;
+        if (q > 0) {
+          hasItems = true;
+          const price = customPrices[p.id][currentCurrency];
+          const sum = q * price;
+          lines.push(`• *${p.name}* — ${q} шт. × ${price.toLocaleString('ru-RU')} = *${sum.toLocaleString('ru-RU')} ${curSym}*`);
+        }
+      });
+
+      if (!hasItems) {
+        alert('Сначала выберите хотя бы один товар в спецификацию!');
+        return;
+      }
+
+      const install = parseFloat(document.getElementById('installCost').value) || 0;
+      const materials = parseFloat(document.getElementById('materialsCost').value) || 0;
+      const discount = parseFloat(document.getElementById('discountValue').value) || 0;
+
+      if (install > 0) lines.push(`• Монтаж, замер нагрузок клещами и ПНР: ${install.toLocaleString('ru-RU')} ${curSym}`);
+      if (materials > 0) lines.push(`• Материалы подключения и щит защиты DC/AC: ${materials.toLocaleString('ru-RU')} ${curSym}`);
+      if (discount > 0) lines.push(`• Скидка на комплект: -${discount.toLocaleString('ru-RU')} ${curSym}`);
+
+      lines.push(``);
+      lines.push(`💰 *ИТОГО ПОД КЛЮЧ:* *${total}*`);
+      lines.push(`🤝 *Условия оплаты:* 50% аванс на закупку, 50% после проверки и сдачи.`);
+      lines.push(`🛡️ *Гарантия:* 5 лет на Deye, до 8000 циклов на батареи, 30 лет на ФЭМ LONGi.`);
+      lines.push(`📞 Связь с инженером: +7 985 674 75 74 (@killa_xx)`);
+
+      const text = lines.join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        alert('✓ Текст КП скопирован в буфер обмена! Теперь просто вставьте его в чат Telegram или WhatsApp.');
+      }).catch(err => {
+        prompt('Скопируйте текст вручную:', text);
+      });
+    }
+
+    // Run on startup
+    renderProducts();
+  </script>
+
+  <!-- Toast notification for screenshot -->
+  <div id="screenshotToast" style="display:none;" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 bg-brand-main text-white px-5 py-2.5 rounded-2xl shadow-2xl border border-brand-teal text-xs font-bold font-mono">
+    📸 Панель скрыта на 7 сек. Делайте скриншот!
+  </div>
+
+  <!-- FLOATING CLIENT MODE ACTION BAR -->
+  <aside id="floatingClientBar" class="hidden fixed bottom-5 right-5 z-50 flex flex-wrap items-center gap-2 bg-brand-main/95 backdrop-blur-md text-white p-2 sm:p-2.5 rounded-2xl shadow-2xl border border-slate-700">
+    <button onclick="triggerScreenshotClean()" class="px-3 py-1.5 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+      📸 Скриншот
+    </button>
+    <button onclick="copyTgSummary()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+      📱 В Telegram
+    </button>
+    <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition">
+      🖨️ PDF
+    </button>
+    <button onclick="toggleClientMode()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition">
+      ✏️ Настройка
+    </button>
+  </aside>
+
+</body>
+</html>
