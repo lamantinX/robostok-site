@@ -8,8 +8,8 @@ const SITE_CONFIG = {
   contacts: {
     brandName: "РОБОСТОК",
     brandTagline: "Автономное электропитание и зарядные станции",
-    phoneDisplay: "+7 985 674 75 74",
-    phoneTel: "+79856747574",
+    phoneDisplay: "+7 949 538-23-46",
+    phoneTel: "+79495382346",
     telegramUser: "@killa_xx",
     telegramLink: "https://t.me/killa_xx",
     email: "info@robostok.ru",
