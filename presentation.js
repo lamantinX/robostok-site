@@ -22,15 +22,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (jumpCardsContainer) {
     jumpCardsContainer.innerHTML = '';
     slides.forEach((slide, idx) => {
-      const titleEl = slide.querySelector('.slide-title') || slide.querySelector('h1');
+      const titleEl = slide.querySelector('.slide-title');
       const titleText = titleEl ? titleEl.textContent.trim() : `Слайд ${idx + 1}`;
       
-      const card = document.createElement('div');
+      const card = document.createElement('button');
+      card.type = 'button';
       card.className = 'jump-card';
-      card.innerHTML = `
-        <div class="jump-num">СЛАЙД ${(idx + 1).toString().padStart(2, '0')}</div>
-        <div class="jump-title">${titleText}</div>
-      `;
+      card.innerHTML = `<span class="jump-num">${idx + 1}</span><span>${titleText}</span>`;
       card.addEventListener('click', () => {
         goToSlide(idx);
         closeModal();
@@ -120,6 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    // Пробел на кнопке нажимает кнопку, а не листает слайды
+    if (e.key === ' ' && e.target.closest && e.target.closest('button, a')) return;
+
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
       e.preventDefault();
       nextSlide();
@@ -171,70 +172,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 
-  // Autonomy Calculator Logic inside Slide 8
+  // Расчёт времени: та же формула, что на сайте. Ёмкость × 0,9 × 0,9 ÷ (нагрузка + 30 Вт)
   const calcItems = document.querySelectorAll('.calc-checkbox-item');
   const calcTotalWattsEl = document.getElementById('calcTotalWatts');
-  const resF1200 = document.getElementById('resF1200');
-  const resF2400 = document.getElementById('resF2400');
-  const resPecronE3800 = document.getElementById('resPecronE3800');
-  const resF5000 = document.getElementById('resF5000');
-  const resRezerv = document.getElementById('resRezerv');
-  const resDeye = document.getElementById('resDeye');
+  const results = document.querySelectorAll('[data-wh]');
+
+  function duration(h) {
+    if (h < 1) return `${Math.floor(h * 60)}\u00a0мин`;
+    if (h < 10) return `${(Math.floor(h * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '')}\u00a0ч`;
+    return `${Math.floor(h)}\u00a0ч`;
+  }
 
   function calculateAutonomy() {
-    let totalWatts = 0;
+    let watts = 0;
     calcItems.forEach(item => {
-      if (item.classList.contains('checked')) {
-        totalWatts += parseInt(item.getAttribute('data-watts'), 10) || 0;
-      }
+      if (item.classList.contains('checked')) watts += parseInt(item.dataset.watts, 10) || 0;
     });
-
-    if (calcTotalWattsEl) {
-      calcTotalWattsEl.textContent = `${totalWatts} Вт`;
-    }
-
-    if (totalWatts === 0) {
-      if (resF1200) resF1200.textContent = '—';
-      if (resF2400) resF2400.textContent = '—';
-      if (resPecronE3800) resPecronE3800.textContent = '—';
-      if (resF5000) resF5000.textContent = '—';
-      if (resRezerv) resRezerv.textContent = '—';
-      if (resDeye) resDeye.textContent = '—';
-      return;
-    }
-
-    // Formulas: (Capacity Wh * Efficiency) / Total Watts
-    const hF1200 = (1024 * 0.85) / totalWatts;
-    const hF2400 = (2048 * 0.85) / totalWatts;
-    const hE3800 = (3840 * 0.88) / totalWatts;
-    const hF5000 = (5000 * 0.90) / totalWatts;
-    const hRezerv = (5120 * 0.90) / totalWatts;
-    const hDeye = (15360 * 0.92) / totalWatts;
-
-    function formatHours(h) {
-      if (h >= 48) return `>48 ч (3–5 сут)`;
-      if (h < 1) return `${Math.round(h * 60)} мин`;
-      const fullHours = Math.floor(h);
-      const mins = Math.round((h - fullHours) * 60);
-      if (mins === 0 || fullHours >= 10) return `~${Math.round(h)} ч`;
-      return `${fullHours} ч ${mins} м`;
-    }
-
-    if (resF1200) resF1200.textContent = formatHours(hF1200);
-    if (resF2400) resF2400.textContent = formatHours(hF2400);
-    if (resPecronE3800) resPecronE3800.textContent = formatHours(hE3800);
-    if (resF5000) resF5000.textContent = formatHours(hF5000);
-    if (resRezerv) resRezerv.textContent = formatHours(hRezerv);
-    if (resDeye) resDeye.textContent = formatHours(hDeye);
+    if (calcTotalWattsEl) calcTotalWattsEl.textContent = `${watts}\u00a0Вт`;
+    results.forEach(el => {
+      el.textContent = !watts ? '—' : duration(el.dataset.wh * 0.81 / (watts + 30));
+    });
   }
 
   calcItems.forEach(item => {
     item.addEventListener('click', () => {
-      item.classList.toggle('checked');
-      const checkSpan = item.querySelector('.check-status');
-      if (checkSpan) {
-        checkSpan.textContent = item.classList.contains('checked') ? '✔' : '+';
-      }
+      item.setAttribute('aria-pressed', String(item.classList.toggle('checked')));
       calculateAutonomy();
     });
   });
