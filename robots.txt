@@ -33,6 +33,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-# Canonical Host & Sitemap
-Host: https://robostok.ru
+# Sitemap
 Sitemap: https://robostok.ru/sitemap.xml

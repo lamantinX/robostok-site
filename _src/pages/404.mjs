@@ -1,0 +1,3 @@
+import { call, next, PRODUCT } from '../lib.mjs';
+export default { path: '/404.html', file: '404.html', noindex: true, h1: 'Такой страницы нет', title: 'Страница не найдена | Робосток', desc: 'Страница не найдена. Перейдите к зарядной станции U-Powers или позвоните.',
+  body: `<div class="page-head"><div class="wrap"><h1>Такой страницы нет</h1><p class="answer">Адрес изменился или в нём опечатка. Вот куда обычно идут отсюда.</p></div></div><div class="sec cut"><div class="wrap">${next([PRODUCT, '/vremya-raboty-ot-stancii/', '/kak-vybrat-zaryadnuyu-stanciyu/'])}<p style="margin-top:24px">${call('404')}</p></div></div>` };
