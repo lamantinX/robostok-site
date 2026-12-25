@@ -15,7 +15,7 @@ const body = `
 <h1>Blue Carbon <span class="nw">U-Powers</span> <span class="nw">8 кВт·ч</span></h1>
 <p class="lead">Станция резервного питания с батареей LiFePO4. Холодильник 60 Вт, роутер 15 Вт и свет 50 Вт дают среднюю нагрузку 125 Вт. На ней заряда хватает по расчёту примерно на ${hrs(125)}.</p>
 <p class="price"><b>${price}</b><span>${stock} в Донецке на ${dateShort(F.stockDate)}</span></p>
-<div class="act" data-hero-call>${call('product-hero')}${tg('product-hero')}</div>
+<div class="act" data-hero-call>${call('product-hero')}${tg('product-hero')}<a href="/podbor/">Подобрать за 5 вопросов</a></div>
 <p class="fine">Расчёт: 8000 Вт·ч × 0,9 × 0,9 ÷ (125 + 30) Вт. Это оценка, а не замер. Цена за станцию. Доставку, подъём и подключение согласуем отдельно, оплату, гарантию и возврат — до покупки.</p>
 </div>
 <figure class="hero-photo">${img('u-powers-speredi', 'Blue Carbon U-Powers 8 кВт·ч, вид спереди: экран, выходы 24 В, колёса', '(max-width:860px) 100vw, 50vw', true)}<figcaption>Реальная станция в работе. Экран показывает 0 В на входе и 230 В на выходе.</figcaption></figure>

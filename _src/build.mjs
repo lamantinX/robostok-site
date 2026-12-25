@@ -17,9 +17,11 @@ function put(file, text) {
   console.log('записан', file);
 }
 put('assets/site.js', '/* Собрано из _src/calc-core.js и _src/client.js */\n' + read(path.join(SRC, 'calc-core.js')) + read(path.join(SRC, 'client.js')));
+put('assets/quiz.js', '/* Собрано из _src/quiz.js */\n' + read(path.join(SRC, 'quiz.js')));
+put('assets/metrika.js', '/* Собрано из _src/metrika.js */\n' + read(path.join(SRC, 'metrika.js')));
 put('favicon.svg', MARK.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', '') + '\n');
 
-const pages = (await Promise.all(['home', 'product', 'guides', 'services', '404'].map((n) => import(`./pages/${n}.mjs`)))).flatMap((m) => m.default);
+const pages = (await Promise.all(['home', 'product', 'guides', 'services', 'podbor', 'privacy', '404'].map((n) => import(`./pages/${n}.mjs`)))).flatMap((m) => m.default);
 for (const p of pages) put(p.file || (p.path === '/' ? 'index.html' : p.path.slice(1) + 'index.html'), layout(p));
 
 for (const f of ['presentation.html', 'presentation/index.html']) put(f, deck(hash));
