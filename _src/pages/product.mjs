@@ -1,7 +1,8 @@
-import { F, RS, price, stock, dateRu, dateShort, call, tg, img, calc, faq, next, end, hrs, crumbs, DELIVERY, PRODUCT, ORG } from '../lib.mjs';
+import { F, RS, price, stock, dateRu, dateShort, call, tg, img, calc, faq, next, end, hrs, crumbs, DELIVERY, PRODUCT, PRODUCT_POST, ORG } from '../lib.mjs';
 const h1 = 'Blue Carbon U-Powers 8 кВт·ч';
+const updated = '2026-12-25';
 const url = F.site + PRODUCT;
-const desc = `U-Powers 8 кВт·ч: батарея LiFePO4, розетки 220 В, 68,6 кг. ${price}, ${stock} в Донецке на ${dateShort(F.stockDate)}. Фото, характеристики, расчёт времени работы.`;
+const desc = `Blue Carbon U-Powers 8 кВт·ч в Донецке: LiFePO4, максимум инвертора 3 кВт. ${price}. Фото, характеристики, расчёт часов; наличие уточняйте перед поездкой.`;
 const spec = [
   ['Ёмкость батареи', '8 кВт·ч'], ['Максимальная мощность инвертора', '3 кВт'], ['Пиковая мощность', '4 кВА'], ['Тип батареи', 'LiFePO4, 25,6 В, 314 А·ч'],
   ['Форма напряжения', 'чистый синус'], ['Напряжение на выходе', '208/220/230/240 В'], ['Переключение на батарею', '10 мс'], ['Длительная мощность розеток', 'не указана'], ['Длительный ток батареи', 'меньше 100 А'],
@@ -42,7 +43,7 @@ ${calc('product', { title: 'Посчитайте время для своих п
 <section class="sec tint" id="conditions"><div class="wrap">
 <div class="head"><h2>Цена, показ и отправка</h2></div>
 <div class="two">
-<div class="prose"><p><strong>${price} за станцию.</strong> На ${dateRu(F.stockDate)} года в Донецке ${stock}. Перед поездкой позвоните и уточните остаток.</p><p>${DELIVERY}</p></div>
+<div class="prose"><p><strong>${price} за станцию.</strong> На ${dateRu(F.stockDate)} года в Донецке ${stock}. Перед поездкой позвоните и уточните остаток.</p><p>${DELIVERY}</p><p>В <a href="${PRODUCT_POST}" rel="noopener">публикации Робостока о U-Powers</a> — эта модель, цена и пример для холодильника, роутера и света. Время работы там тоже расчётное, а не результат испытания.</p></div>
 <div><h3>До оплаты согласуем</h3><ul class="list"><li>комплект и проверку станции на показе;</li><li>доставку и подъём: масса 68,6 кг;</li><li>подключение, если оно нужно;</li><li>оплату, гарантию и возврат.</li></ul></div>
 </div></div></section>
 <section class="sec cut" id="safety"><div class="wrap">
@@ -58,27 +59,29 @@ ${calc('product', { title: 'Посчитайте время для своих п
 <section class="sec tint" id="faq"><div class="wrap">
 <div class="head"><h2>Вопросы о U-Powers</h2></div>
 ${faq([
+  ['Это станция на 8 кВт или на 3 кВт?', '8 кВт·ч — ёмкость батареи, то есть запас энергии. 3 кВт — максимальная мощность инвертора по каталогу, а не ёмкость и не подтверждённая длительная мощность розеток. Для часов работы считают среднюю нагрузку, для совместимости — одновременную мощность и пуск приборов. <a href="/kak-vybrat-zaryadnuyu-stanciyu/">Разбор на примерах</a>.'],
   ['На сколько часов хватит заряда?', `<p>Только холодильник, 60 Вт в среднем: около ${hrs(60)}. Холодильник, роутер и свет, 125 Вт: около ${hrs(125)}. С газовым котлом, 225 Вт: около ${hrs(225)}.</p><p>Это расчёт с допущениями, а не замер. <a href="/vremya-raboty-ot-stancii/">Как мы считаем</a></p>`],
   ['Можно ли включить чайник, микроволновку или стиральную машину?', 'Проверьте свой прибор на показе. Каталог даёт максимум инвертора, 3 кВт, но не говорит, сколько станция держит такую нагрузку. Мощные приборы включайте по одному. По расходу энергии чайник на 2 кВт за пять минут берёт около 0,17 кВт·ч, это примерно 2% ёмкости.'],
   ['Подойдёт ли станция для котла или насоса?', 'Для котла важны заземление, фазировка и требования производителя. Для насоса главный вопрос в пусковом токе. Назовите модели до покупки, обсудим способ проверки.'],
   ['Можно ли заряжать от солнечных панелей?', 'Вход для панелей есть, по каталогу до 4 кВт. Напряжение и схему соединения панелей должен рассчитать специалист: ошибка в напряжении выводит инвертор из строя. Сколько энергии реально дают панели, <a href="/solnechnye-elektrostancii-pod-klyuch/">смотрите по месяцам</a>.'],
   ['Как записаться на показ?', `Позвоните ${F.phone}, договоримся о времени в Донецке. Подготовьте список приборов: модель и мощность с шильдика.`],
+  ['Что подготовить для расчёта резервного питания?', 'Запишите модели приборов, их мощность и сколько часов обычно нет света. Для холодильника полезен расход за сутки, для насоса — пусковой ток. Сначала оцените часы в <a href="/podbor/">подборе за 5 вопросов без ввода телефона</a>, затем проверьте совместимость техники и условия покупки на показе.'],
 ])}
 <div style="margin-top:56px">${next(['/kak-vybrat-zaryadnuyu-stanciyu/', '/vremya-raboty-ot-stancii/', '/rezervnoe-pitanie-kvartiry/'])}</div>
 </div></section>
 ${end('Посмотреть станцию или узнать об отправке', `Скажите город и список приборов. Проверим остаток, посчитаем время работы и ответим по доставке. ${price} за станцию.`, 'product-end')}`;
 export default {
-  path: PRODUCT, h1, desc, lastmod: F.updated, og: 'website',
-  title: `Blue Carbon U-Powers 8 кВт·ч: цена ${price}, характеристики | Робосток`,
+  path: PRODUCT, h1, desc, lastmod: updated, updated, og: 'website',
+  title: 'Blue Carbon U-Powers 8 кВт·ч в Донецке: цена | Робосток',
   body,
   ld: [{
     '@type': 'Product', '@id': url + '#u-powers-8', name: 'Зарядная станция Blue Carbon U-Powers 8 кВт·ч', url, model: 'U-Powers 25.6V/8kWh', category: 'Зарядные станции',
     brand: { '@type': 'Brand', name: 'Blue Carbon' },
-    description: `Станция резервного питания с батареей LiFePO4 на 8 кВт·ч и розетками 220 В. Максимальная мощность инвертора по каталогу 3 кВт. Масса 68,6 кг. Доставку, подъём и подключение согласуют отдельно.`,
+    description: `Станция резервного питания с батареей LiFePO4 на 8 кВт·ч и розетками 220 В. Максимальная мощность инвертора по каталогу 3 кВт, длительная мощность розеток не указана. Масса 68,6 кг. Доставку, подъём и подключение согласуют отдельно.`,
     image: ['u-powers-kuhnya', 'u-powers-kuhnya-1x1', 'u-powers-speredi', 'u-powers-szadi', 'u-powers-ekran'].map((n) => `${F.site}/assets/img/${n}.jpg`),
     weight: { '@type': 'QuantitativeValue', value: 68.6, unitCode: 'KGM' },
     height: { '@type': 'QuantitativeValue', value: 480, unitCode: 'MMT' }, width: { '@type': 'QuantitativeValue', value: 347, unitCode: 'MMT' }, depth: { '@type': 'QuantitativeValue', value: 536, unitCode: 'MMT' },
-    additionalProperty: spec.slice(0, 7).map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+    additionalProperty: spec.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
     offers: { '@type': 'Offer', url, price: String(F.price), priceCurrency: 'RUB', availability: F.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', availableAtOrFrom: { '@type': 'Place', name: 'Донецк' }, inventoryLevel: { '@type': 'QuantitativeValue', value: F.stock }, seller: { '@id': ORG['@id'] } },
   }],
 };

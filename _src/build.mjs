@@ -2,7 +2,7 @@
 // Цена, остаток и телефон лежат в _src/facts.json. Папка _src на GitHub Pages не публикуется (Jekyll пропускает имена с «_»).
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, SRC, F, price, stock, dateRu, hrs, layout, PRODUCT, MARK, DELIVERY, PAGES, hash, read } from './lib.mjs';
+import { ROOT, SRC, F, price, stock, dateRu, hrs, layout, PRODUCT, PRODUCT_POST, MARK, DELIVERY, PAGES, hash, read } from './lib.mjs';
 import { deck } from './deck.mjs';
 
 const check = process.argv.includes('--check');
@@ -33,11 +33,12 @@ ${urls.map(([u, d]) => `  <url><loc>${F.site}${u}</loc><lastmod>${d}</lastmod></
 </urlset>
 `);
 
+const contentUpdated = pages.map((p) => p.lastmod || F.updated).sort().at(-1);
 const llms = `# Робосток
 
 > Продажа зарядных станций и подбор систем резервного электропитания. Донецк, отправка по России обсуждается по городу. Телефон ${F.phone}.
 
-Обновлено ${dateRu(F.updated)} года.
+Обновлено ${dateRu(contentUpdated)} года.
 
 ## Товар
 - [Blue Carbon U-Powers 8 кВт·ч](${F.site}${PRODUCT}): батарея LiFePO4, максимальная мощность инвертора по каталогу 3 кВт (длительная мощность розеток в каталоге не указана), масса 68,6 кг, размеры 480 × 347 × 536 мм.
@@ -45,6 +46,7 @@ const llms = `# Робосток
 - Наличие: ${stock} в Донецке на ${dateRu(F.stockDate)} года. Перед поездкой остаток уточняют по телефону.
 - Отправка: ${DELIVERY}
 - Расчётное время работы: холодильник 60 Вт — около ${hrs(60)}; холодильник, роутер и свет, 125 Вт — около ${hrs(125)}; с газовым котлом, 225 Вт — около ${hrs(225)}. Формула: 8000 × 0,9 × 0,9 ÷ (нагрузка + 30 Вт). Это допущения, а не замер.
+- [Публикация продавца о U-Powers](${PRODUCT_POST}): модель, цена и расчёт для холодильника, роутера и света. Это не независимое испытание и не подтверждение текущего остатка.
 
 ## Страницы
 ${Object.entries(PAGES).map(([u, [n, d]]) => `- [${n}](${F.site}${u}): ${d}`).join('\n')}

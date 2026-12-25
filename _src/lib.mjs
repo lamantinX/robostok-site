@@ -26,6 +26,8 @@ export const price = RS.num(F.price) + ' ₽';
 export const plural = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? b : c);
 export const stock = `${F.stock} ${plural(F.stock, 'станция', 'станции', 'станций')}`;
 export const PRODUCT = '/zaryadnaya-stanciya-8-kvt/';
+/** Публичная публикация продавца о станции; это источник, а не контакт для заявки. */
+export const PRODUCT_POST = 'https://t.me/robostok/13';
 
 /** Часы работы U-Powers при средней нагрузке w, как в калькуляторе. */
 export const hrs = (w) => RS.dur(RS.hours(w, 8000));
@@ -188,7 +190,7 @@ ${nbsp(p.body.includes('id="calculator"') ? p.body.replaceAll('href="/#calculato
 </main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/">${mark}Робосток</a><p>${nbsp('Зарядные станции и резервное электропитание. Донецк, отправка по России обсуждается по городу.')}</p>
-<p class="legal">${nbsp(`${F.entity}, ИНН ${F.inn}. Страница обновлена ${dateRu(F.updated)} года.`)}</p></div>
+<p class="legal">${nbsp(`${F.entity}, ИНН ${F.inn}. Страница обновлена ${dateRu(p.updated || F.updated)} года.`)}</p></div>
 <div><ul>${links}</ul></div>
 <div><ul><li>${call('footer', F.phone, '')}</li><li>${tg('footer')}</li><li><a href="/presentation.html">Презентация решений</a></li><li><a href="/privacy/"${p.path === '/privacy/' ? ' aria-current="page"' : ''}>Конфиденциальность и cookie</a></li></ul></div>
 </div></div></footer>
