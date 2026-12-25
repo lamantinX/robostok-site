@@ -102,7 +102,7 @@
 <figure class="hero-photo"><img src="/assets/img/u-powers-kuhnya-800.webp" srcset="/assets/img/u-powers-kuhnya-480.webp 480w, /assets/img/u-powers-kuhnya-800.webp 800w, /assets/img/u-powers-kuhnya-1200.webp 1200w" sizes="(max-width:860px) 100vw, 50vw" width="1200" height="1067" alt="Станция Blue Carbon U-Powers 8 кВт·ч на кухне, экран включён" fetchpriority="high"><figcaption>Blue Carbon <span class="nw">U-Powers</span> 8 кВт·ч, реальная станция.</figcaption></figure>
 </div></div>
 <div class="wrap">
-<form class="q-form" novalidate autocomplete="off" hidden>
+<form class="q-form ym-disable-submit" novalidate autocomplete="off" hidden>
 <div class="q-top"><p data-count aria-live="polite">Шаг 1 из 5</p><div class="q-line" aria-hidden="true"><i data-fill></i></div></div>
 <fieldset data-step="1" aria-describedby="q-hint-1" hidden><legend><h2 tabindex="-1">Где нужен резерв?</h2></legend><p class="q-hint" id="q-hint-1">От этого зависит список приборов.</p>
 <label class="pick"><input type="radio" name="place" value="flat" data-name="квартира"><span>Квартира</span></label>
@@ -123,7 +123,7 @@
 <label class="pick"><input type="checkbox" value="350" data-key="b4" data-name="сервер"><span>Сервер<em>350 Вт</em></span></label></fieldset>
 <label class="pick"><input type="checkbox" value="0" data-key="pump" data-name="насос" data-kind="start"><span>Насос<em>проверим пуск</em></span></label>
 <label class="pick"><input type="checkbox" value="0" data-key="heat" data-name="электрообогрев или бойлер" data-kind="heat"><span>Электрообогрев или бойлер<em>большой расход</em></span></label>
-<label class="q-num">Другое, Вт<input data-extra type="number" min="0" max="50000" step="1" inputmode="numeric" placeholder="0" aria-describedby="q-err"></label>
+<label class="q-num">Другое, Вт<input class="ym-disable-keys" data-extra type="number" min="0" max="50000" step="1" inputmode="numeric" placeholder="0" aria-describedby="q-err"></label>
 </fieldset>
 <fieldset data-step="3" aria-describedby="q-hint-3" hidden><legend><h2 tabindex="-1">На сколько часов нужен резерв?</h2></legend><p class="q-hint" id="q-hint-3">Сколько обычно нет света подряд.</p>
 <label class="pick"><input type="radio" name="need" value="4" data-name="4 часа"><span>4 часа</span></label>
@@ -131,7 +131,7 @@
 <label class="pick"><input type="radio" name="need" value="12" data-name="12 часов"><span>12 часов</span></label>
 <label class="pick"><input type="radio" name="need" value="24" data-name="24 часа"><span>24 часа</span></label>
 <label class="pick"><input type="radio" name="need" value="other" data-name="Другое время"><span>Другое время</span></label>
-<label class="q-num">Другое время, часов<input data-other type="number" min="1" max="240" step="1" inputmode="numeric" placeholder="36" aria-describedby="q-err"></label>
+<label class="q-num">Другое время, часов<input class="ym-disable-keys" data-other type="number" min="1" max="240" step="1" inputmode="numeric" placeholder="36" aria-describedby="q-err"></label>
 </fieldset>
 <fieldset data-step="4" aria-describedby="q-hint-4" hidden><legend><h2 tabindex="-1">В каком вы городе?</h2></legend><p class="q-hint" id="q-hint-4">Станции стоят в Донецке.</p>
 <label class="pick"><input type="radio" name="city" value="donetsk" data-name="Донецк"><span>Донецк</span></label>
@@ -145,7 +145,7 @@
 <label class="pick"><input type="radio" name="when" value="later" data-name="пока присматриваюсь"><span>Присматриваюсь</span></label>
 </fieldset>
 <p class="q-err" id="q-err" data-err role="alert"></p>
-<div class="q-nav"><button class="q-back" type="button" data-back>Назад</button><button class="btn" type="submit" data-next>Дальше</button></div>
+<div class="q-nav"><button class="q-back" type="button" data-back>Назад</button><button class="btn" type="button" data-next>Дальше</button></div>
 </form>
 
 <div class="q-result" data-result hidden>
@@ -204,6 +204,7 @@
 </div></div></footer>
 <aside class="dock" aria-label="Цена и звонок"><b>169 900 ₽</b><a class="btn" href="tel:+79495382346" data-place="dock">Позвонить</a></aside>
 <script src="/assets/site.js?v=2bcde91a" defer></script>
-<script src="/assets/quiz.js?v=31636523" defer></script>
+<script src="/assets/quiz.js?v=be3fd59f" defer></script>
+<script src="/assets/metrika.js?v=de68a995" data-id="115637304" defer></script>
 </body>
 </html>

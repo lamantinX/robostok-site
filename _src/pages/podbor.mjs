@@ -23,20 +23,20 @@ const body = `<div class="quiz" data-quiz data-state="start" data-tel="${F.tel}"
 <figure class="hero-photo">${img('u-powers-kuhnya', 'Станция Blue Carbon U-Powers 8 кВт·ч на кухне, экран включён', '(max-width:860px) 100vw, 50vw', true)}<figcaption>Blue Carbon U-Powers 8 кВт·ч, реальная станция.</figcaption></figure>
 </div></div>
 <div class="wrap">
-<form class="q-form" novalidate autocomplete="off" hidden>
+<form class="q-form ym-disable-submit" novalidate autocomplete="off" hidden>
 <div class="q-top"><p data-count aria-live="polite">Шаг 1 из 5</p><div class="q-line" aria-hidden="true"><i data-fill></i></div></div>
 ${step(1, 'Где нужен резерв?', 'От этого зависит список приборов.', radios('place', [['flat', 'Квартира', 'квартира'], ['house', 'Дом', 'дом'], ['shop', 'Магазин или офис', 'магазин или офис']]))}
 ${step(2, 'Что должно работать без света?', 'Отметьте всё нужное. Мощности средние, как в калькуляторе сайта.', `<fieldset class="q-set" data-set="home"><legend class="vh">Приборы для дома</legend>${loads(LOADS, 'h')}</fieldset>
 <fieldset class="q-set" data-set="biz" hidden disabled><legend class="vh">Оборудование магазина или офиса</legend>${loads(LOADS_BIZ, 'b')}</fieldset>
 ${box('Насос', 'проверим пуск', 'pump', 0, 'start')}
 ${box('Электрообогрев или бойлер', 'большой расход', 'heat', 0, 'heat')}
-<label class="q-num">Другое, Вт<input data-extra type="number" min="0" max="50000" step="1" inputmode="numeric" placeholder="0" aria-describedby="q-err"></label>`)}
+<label class="q-num">Другое, Вт<input class="ym-disable-keys" data-extra type="number" min="0" max="50000" step="1" inputmode="numeric" placeholder="0" aria-describedby="q-err"></label>`)}
 ${step(3, 'На сколько часов нужен резерв?', 'Сколько обычно нет света подряд.', radios('need', [[4, '4 часа'], [8, '8 часов'], [12, '12 часов'], [24, '24 часа'], ['other', 'Другое время']]) + `
-<label class="q-num">Другое время, часов<input data-other type="number" min="1" max="240" step="1" inputmode="numeric" placeholder="36" aria-describedby="q-err"></label>`)}
+<label class="q-num">Другое время, часов<input class="ym-disable-keys" data-other type="number" min="1" max="240" step="1" inputmode="numeric" placeholder="36" aria-describedby="q-err"></label>`)}
 ${step(4, 'В каком вы городе?', 'Станции стоят в Донецке.', radios('city', [['donetsk', 'Донецк'], ['makeevka', 'Макеевка'], ['dnr', 'Другой город ДНР', 'другой город ДНР'], ['region', 'Другой регион', 'другой регион']]))}
 ${step(5, 'Когда нужна станция?', 'Последний вопрос, дальше расчёт.', radios('when', [['now', 'Сейчас', 'станция нужна сейчас'], ['month', 'В этом месяце', 'станция нужна в этом месяце'], ['later', 'Присматриваюсь', 'пока присматриваюсь']]))}
 <p class="q-err" id="q-err" data-err role="alert"></p>
-<div class="q-nav"><button class="q-back" type="button" data-back>Назад</button><button class="btn" type="submit" data-next>Дальше</button></div>
+<div class="q-nav"><button class="q-back" type="button" data-back>Назад</button><button class="btn" type="button" data-next>Дальше</button></div>
 </form>
 
 <div class="q-result" data-result hidden>
