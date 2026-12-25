@@ -166,14 +166,19 @@
   }
 
   $('[data-start]').addEventListener('click', function (e) { e.preventDefault(); once('quiz_start'); go(1); });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
+  /* Кнопка не отправляет форму: иначе Метрика на каждом шаге считала бы «отправку формы». Enter работает как «Дальше». */
+  function next() {
     var msg = check(now);
     if (msg) return error(msg);
     once('quiz_step_' + now);
     if (now === LAST) once('quiz_finish');
     go(now + 1);
+  }
+  $('[data-next]').addEventListener('click', next);
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.repeat && e.target.matches('input')) { e.preventDefault(); next(); }
   });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
   form.addEventListener('input', function (e) {
     if (e.target.name === 'place') sync();
     if (e.target === other) $('input[name=need][value=other]').checked = true;

@@ -200,7 +200,7 @@
 <section class="calc-sec" id="calculator" aria-labelledby="c-product">
 <div class="wrap">
 <div class="head"><h2 id="c-product">Посчитайте время для своих приборов</h2><p>Отметьте, что должно работать без сети. Мощности усреднённые, свои значения можно вписать.</p></div>
-<form class="calc" data-calc data-place="product">
+<form class="calc ym-disable-submit" data-calc data-place="product">
 <div>
 <fieldset><legend>Приборы и средняя мощность</legend>
 <label class="pick"><input type="checkbox" value="60" checked><span>Холодильник<em>60 Вт</em></span></label>
@@ -211,7 +211,7 @@
 <label class="pick"><input type="checkbox" value="60"><span>Ноутбук<em>60 Вт</em></span></label>
 </fieldset>
 <div class="fields">
-<label>Другие приборы, Вт<input data-extra type="number" min="0" max="50000" step="1" inputmode="numeric" placeholder="0"></label>
+<label>Другие приборы, Вт<input class="ym-disable-keys" data-extra type="number" min="0" max="50000" step="1" inputmode="numeric" placeholder="0"></label>
 <label>Свет отключили в<input data-start type="time" value="19:00"></label>
 </div>
 </div>
@@ -282,5 +282,6 @@
 </div></div></footer>
 <aside class="dock" aria-label="Цена и звонок"><b>169 900 ₽</b><a class="btn" href="tel:+79495382346" data-place="dock">Позвонить</a></aside>
 <script src="/assets/site.js?v=2bcde91a" defer></script>
+<script src="/assets/metrika.js?v=de68a995" data-id="115637304" defer></script>
 </body>
 </html>

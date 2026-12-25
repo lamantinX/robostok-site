@@ -14,6 +14,7 @@
     window.ym.l = +new Date();
     /* trackLinks выключен намеренно: иначе в отчёт попал бы адрес sms: вместе с текстом расчёта. */
     window.ym(id, 'init', { webvisor: false, clickmap: false, trackLinks: false, accurateTrackBounce: true });
+    /* Классы ym-disable-submit и ym-disable-keys на формах закрывают введённое, даже если Вебвизор включат в кабинете. */
     var s = document.createElement('script');
     s.async = true; s.src = 'https://mc.yandex.ru/metrika/tag.js';
     document.head.appendChild(s);
@@ -34,6 +35,8 @@
       if (n.indexOf('_ym') !== 0) return;
       ['', ';domain=' + host, ';domain=.' + host].forEach(function (d) { document.cookie = n + '=;path=/;max-age=0' + d; });
     });
+    /* Метрика дублирует свой идентификатор в localStorage. */
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('_ym') === 0) localStorage.removeItem(k); }); } catch (e) { /* память браузера недоступна */ }
   }
   function ask() {
     if (document.querySelector('.consent')) return;

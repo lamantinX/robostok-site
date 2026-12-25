@@ -62,13 +62,13 @@ export function calc(place, { loads = LOADS, title = 'Сколько часов 
   return `<section class="calc-sec" id="calculator" aria-labelledby="${id}">
 <div class="wrap">
 <div class="head"><h2 id="${id}">${title}</h2><p>Отметьте, что должно работать без сети. Мощности усреднённые, свои значения можно вписать.</p></div>
-<form class="calc" data-calc data-place="${place}">
+<form class="calc ym-disable-submit" data-calc data-place="${place}">
 <div>
 <fieldset><legend>Приборы и средняя мощность</legend>
 ${loads.map(([n, p, on]) => `<label class="pick"><input type="checkbox" value="${p}"${on ? ' checked' : ''}><span>${n}<em>${p} Вт</em></span></label>`).join('\n')}
 </fieldset>
 <div class="fields">
-<label>Другие приборы, Вт<input data-extra type="number" min="0" max="50000" step="1" inputmode="numeric" placeholder="0"></label>
+<label>Другие приборы, Вт<input class="ym-disable-keys" data-extra type="number" min="0" max="50000" step="1" inputmode="numeric" placeholder="0"></label>
 <label>Свет отключили в<input data-start type="time" value="19:00"></label>
 </div>
 </div>
