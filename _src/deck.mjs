@@ -1,4 +1,4 @@
-import { F, RS, price, stock, dateShort, call, tg, img, nbsp, MARK, FONTS, hrs, PRODUCT, DELIVERY } from './lib.mjs';
+import { F, RS, price, stock, dateShort, call, tg, img, nbsp, MARK, FONTS, metrika, hrs, PRODUCT, DELIVERY } from './lib.mjs';
 const KITS = [['U-Powers, 8 кВт·ч', 8000], ['FOSSiBOT F1200, 1,02 кВт·ч', 1024], ['FOSSiBOT F2400, 2,05 кВт·ч', 2048], ['PECRON E3800LFP, 3,84 кВт·ч', 3840], ['PECRON F5000, 5 кВт·ч', 5000], ['Система 5,12 кВт·ч', 5120], ['Система 15,36 кВт·ч', 15360]];
 const ITEMS = [['Холодильник или витрина', 180, 1], ['Касса, компьютер, терминал', 120, 1], ['Котёл с насосом', 150, 1], ['Роутер и камеры', 50, 1], ['Свет, 20 светодиодных ламп', 200, 0], ['Сервер', 350, 0]];
 const sys = (wh, w) => RS.dur(RS.hours(w, wh));
@@ -41,7 +41,7 @@ ${nbsp(slides.map((s, i) => `<section class="slide${i ? '' : ' active'}" data-sl
 <footer class="d-nav"><button id="btnPrev" type="button" aria-label="Предыдущий слайд">Назад</button><span id="slideCounter" aria-live="polite">01 / ${slides.length}</span><button id="btnNext" type="button" aria-label="Следующий слайд">Дальше</button></footer>
 <div class="d-modal" id="modalGrid" role="dialog" aria-modal="true" aria-label="Список слайдов"><div class="d-modal-top"><h2>Слайды</h2><button id="btnCloseModal" type="button">Закрыть</button></div><div id="jumpGridContainer"></div></div>
 <script src="/presentation.js?v=${hash('presentation.js')}"></script>
-</body>
+${metrika()}</body>
 </html>
 `;
 }

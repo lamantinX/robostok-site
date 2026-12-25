@@ -224,8 +224,77 @@ footer .legal{color:var(--soft);margin-top:12px}
   .dock .btn{flex:1;min-height:48px;padding:8px 12px;font-size:1rem}
   footer{padding-bottom:110px}
 }
-@media print{.top,.dock,.btn{display:none}}
+@media print{.top,.dock,.btn,.consent{display:none}}
 .vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .sun .g{width:42%;padding-right:0;vertical-align:middle}
 .sun .g i{display:block;height:14px;background:var(--led);border-radius:0 7px 7px 0}
 @media(max-width:620px){.sun .g{width:24%}.sun th,.sun td{padding-right:10px}}
+
+/* Подбор станции */
+.q-back,.q-btn,.consent button{font:600 1rem/1.25 var(--text);color:var(--ink);background:var(--white);border:1px solid #7d9194;border-radius:9px;min-height:48px;padding:10px 20px;cursor:pointer}
+.q-btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:11px;min-height:52px}
+.q-back:hover,.q-btn:hover,.consent button:hover{border-color:var(--teal);color:var(--teal-deep)}
+button.btn{border:0;font-family:var(--text);cursor:pointer}
+.quiz [hidden]{display:none!important}
+.quiz h2:focus-visible{outline:0}
+.quiz:not([data-state=start]) .q-hero :is(.lead,.act,.hero-photo){display:none}
+.quiz:not([data-state=start]) .q-hero .hero-in{display:block}
+.quiz:not([data-state=start]) .q-hero .hero-text{display:block;padding-block:14px}
+.quiz:not([data-state=start]) .q-hero h1{font:600 1rem/1.4 var(--text);letter-spacing:0;margin:0;padding:0}
+.q-form{max-width:44rem;margin-inline:auto;padding-block:22px clamp(40px,6vw,88px)}
+.q-form fieldset{border:0;min-width:0}
+.q-form legend{padding:0}
+.q-form legend h2{font-size:clamp(2rem,1.6rem + 1.8vw,3rem)}
+.q-top p{font-size:.95rem;color:var(--soft)}
+.q-line{height:6px;margin:8px 0 22px;border-radius:3px;background:var(--enamel);overflow:hidden}
+.q-line i{display:block;height:100%;background:var(--teal);transition:width .2s}
+.q-hint{margin:10px 0 12px;color:var(--soft)}
+.pick input[type=radio]+span::before{width:26px;border-radius:50%;background:var(--white);border:2px solid var(--soft)}
+.pick input[type=radio]:checked+span::before{border:8px solid var(--teal)}
+.q-num{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 4px}
+.q-num input{width:8.5rem;min-height:50px;border:1px solid #7d9194;border-radius:9px;padding:8px 14px;font:600 1.1rem var(--text);color:var(--ink);background:var(--white)}
+.q-num input[aria-invalid]{border:2px solid #a3261b}
+.q-err{color:#a3261b;font-weight:600;margin-top:12px}
+.q-nav{display:flex;gap:14px;margin-top:16px}
+.q-nav .q-back{min-height:56px}
+.q-nav .btn{flex:1}
+.q-result{padding-block:22px clamp(44px,6vw,88px)}
+.q-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(24px,4vw,64px);align-items:start}
+.q-main>h2{grid-column:1/-1;max-width:18em;font-size:clamp(2rem,1.6rem + 2vw,3.4rem)}
+.q-side>*+*{margin-top:16px}
+.q-why p+p{margin-top:10px}
+.lcd .q-hours{font:800 clamp(4rem,3rem + 5vw,7rem)/.9 var(--display);color:#fff}
+.lcd .q-need{border:0;padding:0}
+.q-bar{position:relative;height:22px;background:#101718;border-radius:6px}
+.q-bar i{position:absolute;inset:4px auto 4px 0;background:var(--led);border-radius:0 7px 7px 0}
+.q-bar b{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:#fff}
+.q-act{display:grid;gap:10px}
+.q-check{margin-top:clamp(36px,5vw,64px);max-width:46rem}
+.q-check>*+*{margin-top:16px}
+.q-tools{display:flex;flex-wrap:wrap;gap:10px}
+.q-print{display:none}
+@media(max-width:860px){
+  .q-hero .hero-photo{order:9;margin-top:28px}
+  .q-hero .hero-in .lead{order:2;margin:0}
+  .q-hero .hero-in noscript{order:5;margin-top:18px}
+  .q-main{grid-template-columns:minmax(0,1fr);gap:16px}
+  .q-main .lcd{padding:18px 20px;gap:10px}
+}
+@media print{
+  .quiz [data-print],.q-act,.q-tools,.q-hero,[data-copied]{display:none!important}
+  .q-print{display:block}
+  .q-main{display:block}
+  .q-main .lcd,.q-main .lcd .q-hours{color:#000;background:none;padding:0}
+  .q-main .q-hours{font-size:3rem}
+  body:has(.quiz[data-state=result]) footer{display:none}
+}
+
+/* Согласие на Метрику: обе кнопки одинаковые, плашка стоит над панелью звонка */
+.consent{position:fixed;z-index:16;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:420px;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px rgb(15 70 68/.24);padding:12px 16px 14px;font-size:.92rem;line-height:1.4}
+.consent div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.consent button{min-height:44px;padding:8px 10px}
+@media(max-width:860px){html{scroll-padding-bottom:84px}}
+html[style*="--consent"]{scroll-padding-bottom:calc(var(--consent) + 80px)}
+html[style*="--consent"] body:not(.deck){padding-bottom:var(--consent)}
+.deck .consent{bottom:84px}
+@media(max-width:860px){.dock:not(.off)~.consent{bottom:calc(78px + env(safe-area-inset-bottom))}}

@@ -14,6 +14,11 @@ const box = {};
 vm.runInNewContext(read(path.join(SRC, 'calc-core.js')) + ';this.RS=RS', box);
 export const RS = box.RS;
 
+/** Номер счётчика Метрики. Пусто — на страницах нет ни скрипта, ни плашки, ни запросов. */
+export const YM = String(F.metrikaId || '').trim();
+if (YM && !/^\d+$/.test(YM)) throw new Error('metrikaId в _src/facts.json должен состоять из цифр');
+export const metrika = () => (YM ? `<script src="/assets/metrika.js?v=${hash('assets/metrika.js')}" data-id="${YM}" defer></script>\n` : '');
+
 const MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
 export const dateRu = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 export const dateShort = (iso) => iso.split('-').reverse().join('.');
@@ -26,7 +31,7 @@ export const PRODUCT = '/zaryadnaya-stanciya-8-kvt/';
 export const hrs = (w) => RS.dur(RS.hours(w, 8000));
 
 export const call = (place, text = `Позвонить ${F.phone}`, cls = 'btn', extra = '') =>
-  `<a class="${cls}" href="tel:${F.tel}" data-goal="call" data-place="${place}"${extra}>${text}</a>`;
+  `<a class="${cls}" href="tel:${F.tel}" data-place="${place}"${extra}>${text}</a>`;
 /** Вторая ссылка рядом со звонком. Telegram показываем, только если владелец подтвердил контакт и вписал его в facts.json; иначе ведём в калькулятор. */
 export const tg = (place) => F.telegram
   ? `<a href="https://t.me/${F.telegram}" rel="noopener" data-goal="telegram" data-place="${place}">Написать в Telegram</a>`
@@ -99,7 +104,9 @@ export const PAGES = {
   '/rezervnoe-pitanie-doma/': ['Для дома', 'Котёл, насос, септик: когда хватит станции, а когда нужна система в щите.'],
   '/rezervnoe-pitanie-dlya-biznesa/': ['Для бизнеса', 'Кассы, витрины, аптечный холод и серверы.'],
   '/solnechnye-elektrostancii-pod-klyuch/': ['Солнечные станции', 'Сколько вырабатывают панели в Донецке зимой и летом.'],
+  '/podbor/': ['Подбор за 5 вопросов', 'Личный расчёт часов для ваших приборов без ввода телефона.'],
 };
+/* Короткие названия для шапки; страницы без него остаются в меню и подвале. */
 const NAV = ['Станция 8 кВт·ч', 'Как выбрать', 'Время работы', 'Квартира', 'Дом', 'Бизнес', 'Солнце'];
 export const next = (paths) => `<ul class="next">${paths.map((p) => `<li><a href="${p}">${PAGES[p][0]}</a><p>${PAGES[p][1]}</p></li>`).join('')}</ul>`;
 
@@ -135,11 +142,10 @@ export const actions = (place) => `<div class="act" data-hero-call>${call(place)
 export const end = (h, t, place = 'end') => `<section class="end"><div class="wrap"><h2>${h}</h2><p>${t}</p><div class="act">${call(place)}${tg(place)}</div></div></section>`;
 
 export function layout(p) {
-  const url = F.site + p.path, li = (name) => Object.entries(PAGES).map(([u, v], i) => `<li><a href="${u}"${u === p.path ? ' aria-current="page"' : ''}>${name(v, i)}</a></li>`).join('');
+  const url = F.site + p.path, li = (name) => Object.entries(PAGES).map(([u, v], i) => name(v, i) && `<li><a href="${u}"${u === p.path ? ' aria-current="page"' : ''}>${name(v, i)}</a></li>`).filter(Boolean).join('');
   const links = li((v) => v[0]), short = li((v, i) => NAV[i]);
   const graph = [ORG, { '@type': 'WebSite', '@id': F.site + '/#website', url: F.site + '/', name: F.brand, inLanguage: 'ru', publisher: { '@id': ORG['@id'] } }, ...(p.ld || [])];
   if (PAGES[p.path]) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Главная', item: F.site + '/' }, { '@type': 'ListItem', position: 2, name: PAGES[p.path][0], item: url }] });
-  const metrika = F.metrikaId ? `<script>window.RS_YM=${Number(F.metrikaId)};(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${Number(F.metrikaId)},"init",{clickmap:false,trackLinks:true,accurateTrackBounce:true});</script>\n` : '';
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -184,11 +190,11 @@ ${nbsp(p.body.includes('id="calculator"') ? p.body.replaceAll('href="/#calculato
 <div><a class="logo" href="/">${mark}Робосток</a><p>${nbsp('Зарядные станции и резервное электропитание. Донецк, отправка по России обсуждается по городу.')}</p>
 <p class="legal">${nbsp(`${F.entity}, ИНН ${F.inn}. Страница обновлена ${dateRu(F.updated)} года.`)}</p></div>
 <div><ul>${links}</ul></div>
-<div><ul><li>${call('footer', F.phone, '')}</li><li>${tg('footer')}</li><li><a href="/presentation.html">Презентация решений</a></li></ul></div>
+<div><ul><li>${call('footer', F.phone, '')}</li><li>${tg('footer')}</li><li><a href="/presentation.html">Презентация решений</a></li><li><a href="/privacy/"${p.path === '/privacy/' ? ' aria-current="page"' : ''}>Конфиденциальность и cookie</a></li></ul></div>
 </div></div></footer>
 <aside class="dock" aria-label="Цена и звонок"><b>${price}</b>${call('dock', 'Позвонить')}</aside>
-${metrika}<script src="/assets/site.js?v=${hash('assets/site.js')}" defer></script>
-</body>
+${['assets/site.js', ...(p.scripts || [])].map((f) => `<script src="/${f}?v=${hash(f)}" defer></script>`).join('\n')}
+${metrika()}</body>
 </html>
 `.replace(/ class=""/g, '');
 }

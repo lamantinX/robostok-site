@@ -6,7 +6,7 @@ const body = `
 <h1>Резервное питание при отключениях: станция на <span class="nw">8 кВт·ч</span></h1>
 <p class="lead">Blue Carbon U-Powers питает приборы, включённые в её розетки: холодильник, роутер, свет. При средней нагрузке 125 Вт заряда хватает по расчёту примерно на ${hrs(125)}.</p>
 <p class="price"><b>${price}</b><span>${stock} в Донецке на ${dateShort(F.stockDate)}</span></p>
-<div class="act" data-hero-call>${call('hero')}<a href="#calculator">Рассчитать время работы</a></div>
+<div class="act" data-hero-call>${call('hero')}<a href="#calculator">Рассчитать время работы</a><a href="/podbor/">Подобрать за 5 вопросов</a></div>
 <p class="fine">Покажем станцию в Донецке или посчитаем отправку в ваш город. Доставку, подъём и подключение согласуем отдельно.</p>
 </div>
 <figure class="hero-photo">${img('u-powers-kuhnya', 'Станция Blue Carbon U-Powers 8 кВт·ч на кухне, экран включён', '(max-width:860px) 100vw, 50vw', true)}<figcaption>Реальная станция. На экране: вход 0 В, выход 230 В, питание идёт от батареи.</figcaption></figure>

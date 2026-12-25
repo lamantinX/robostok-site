@@ -81,10 +81,8 @@ var RS = {
     document.addEventListener('click', function (e) { if (menu.open && (!menu.contains(e.target) || e.target.closest('.menu a'))) menu.open = false; });
   }
 
-  /* Цели Яндекс Метрики. Работают только если в _src/facts.json указан номер счётчика. */
-  function goal(name, place) {
-    if (window.ym && window.RS_YM) window.ym(window.RS_YM, 'reachGoal', name, { place: place || '', page: location.pathname });
-  }
+  /* Цели Яндекс Метрики. RS_goal есть только при заданном metrikaId и молчит до согласия; звонки считает _src/metrika.js. */
+  function goal(name, place) { if (window.RS_goal) window.RS_goal(name, place); }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-goal]');
     if (a) goal(a.dataset.goal, a.dataset.place);
