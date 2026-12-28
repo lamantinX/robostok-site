@@ -1,6 +1,6 @@
 import { F, RS, price, stock, dateRu, dateShort, call, tg, img, calc, faq, next, end, hrs, crumbs, DELIVERY, PRODUCT, PRODUCT_POST, ORG } from '../lib.mjs';
 const h1 = 'Blue Carbon U-Powers 8 кВт·ч';
-const updated = '2026-12-25';
+const updated = '2026-12-28';
 const url = F.site + PRODUCT;
 const desc = `Blue Carbon U-Powers 8 кВт·ч в Донецке: LiFePO4, максимум инвертора 3 кВт. ${price}. Фото, характеристики, расчёт часов; наличие уточняйте перед поездкой.`;
 const spec = [

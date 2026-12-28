@@ -1,5 +1,5 @@
 import { F, RS, price, stock, dateRu, dateShort, call, tg, img, calcWithOthers, faq, next, end, hrs, DELIVERY, PRODUCT } from '../lib.mjs';
-const updated = '2026-12-25';
+const updated = '2026-12-28';
 
 const body = `
 <div class="hero"><div class="hero-in">
