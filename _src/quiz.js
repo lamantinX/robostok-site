@@ -125,16 +125,17 @@
     $('[data-run]').style.width = a.h / span * 100 + '%';
     $('[data-mark]').style.left = a.need / span * 100 + '%';
 
-    /* Реальный случай показываем только для такого же набора; роутер почти не меняет нагрузку. */
+    /* Пример расчёта показываем только для сопоставимого набора приборов. */
     var base = a.has.boiler && a.has.fridge && a.has.light, same = Object.keys(a.has).every(function (k) { return /^(boiler|fridge|light|router)$/.test(k); });
     $('[data-r=case]').hidden = !(a.kind === 'fit' && base && same);
 
     var sys = $('[data-r=system]'), biz = a.place.value === 'shop';
     sys.hidden = a.kind === 'fit';
-    sys.firstElementChild.href = biz ? '/rezervnoe-pitanie-dlya-biznesa/' : '/rezervnoe-pitanie-doma/';
-    sys.firstElementChild.textContent = biz ? 'Системы резервного питания для бизнеса' : 'Системы резервного питания для дома';
-    $('[data-call]').textContent = a.kind === 'no' ? 'Позвонить и обсудить систему' : 'Позвонить и записаться на показ';
-    set('where', { donetsk: 'Показ в Донецке по договорённости.', region: 'Показ в Донецке. Отправку в ваш город обсудим по телефону.' }[a.city.value] || 'Показ в Донецке. Доставку в ваш город и подъём обсудим по телефону.');
+    sys.firstElementChild.href = '/sistemy-rezervnogo-pitaniya/';
+    sys.firstElementChild.textContent = 'Системы резервного питания большей мощности';
+    var local = a.city.value === 'donetsk';
+    $('[data-call]').textContent = a.kind === 'no' ? 'Позвонить и обсудить систему' : local ? 'Позвонить и записаться на показ' : 'Позвонить и обсудить отправку';
+    set('where', local ? root.dataset.pickup : root.dataset.shipping);
     set('when', { now: 'Перед поездкой уточните остаток по телефону.', later: 'Не спешите: сохраните расчёт и проверьте приборы по списку ниже.' }[a.when.value] || 'Перед поездкой уточните остаток и договоритесь о времени.');
 
     all('[data-if]').forEach(function (li) { li.hidden = !li.dataset.if.split(' ').some(function (k) { return a.has[k]; }); });

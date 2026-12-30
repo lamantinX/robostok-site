@@ -1,40 +1,38 @@
 /**
- * Конфигурационный файл настроек и контактов для лендинга и презентации «РОБОСТОК»
- * Все контактные данные, реквизиты, телефоны и ссылки меняются здесь в одном месте.
+ * Устаревший конфигурационный файл; собранные страницы его не используют.
+ * Данные синхронизированы с _src/facts.json и публичными условиями сайта.
  */
 
 const SITE_CONFIG = {
-  // Основные контакты
   contacts: {
     brandName: "РОБОСТОК",
-    brandTagline: "Автономное электропитание и зарядные станции",
+    brandTagline: "Зарядные станции и резервное электропитание",
     phoneDisplay: "+7 949 538-23-46",
     phoneTel: "+79495382346",
-    telegramUser: "@killa_xx",
-    telegramLink: "https://t.me/killa_xx",
-    email: "info@robostok.ru",
-    workHours: "Пн-Вс: 08:00 – 21:00 (Аварийный выезд 24/7)"
+    telegramUser: "",
+    telegramLink: "",
+    workHours: "Звонок и показ — по договорённости"
   },
-
-  // Юридические реквизиты и география
   legal: {
     entityName: "ИП Орлов Дмитрий Валериевич",
     inn: "930901079909",
-    compliance: "152-ФЗ РФ (Защита персональных данных)",
     cityMain: "Донецк",
-    addressFull: "г. Донецк, ул. Артема, д. 1",
-    regionsServed: "ДНР (Донецк, Макеевка, Мариуполь), Ростовская обл., Москва и вся РФ"
+    addressFull: "Донецк; показ и самовывоз по договорённости",
+    regionsServed: "Донецк, ДНР (Макеевка, Мариуполь и другие города), ЛНР (Луганск и другие города), Запорожская область (Мелитополь, Бердянск и другие города), Херсонская область, юг России, Москва, Санкт-Петербург и другие регионы РФ. Показ и самовывоз в Донецке по договорённости. Отправка транспортной компанией по России по согласованию. До оплаты уточняем у перевозчика приём груза, тариф и сроки."
   },
-
-  // Коммерческие условия и гарантии
   commercial: {
-    advancePercent: "50%",
-    postpayPercent: "50%",
-    warrantyPeriod: "12–36 месяцев",
-    surveyCost: "0 ₽ (Бесплатный выезд инженера)"
+    payment: "Оплата, доставка, гарантия и возврат согласуются до покупки и фиксируются в документах",
+    stockNote: "Наличие общее, не по городам: уточняйте по телефону перед покупкой"
   },
-
-  // Модели оборудования в калькуляторе
+  product: {
+    name: "Blue Carbon U-Powers 8 кВт·ч",
+    capacityWh: 8000,
+    battery: "LiFePO4 25,6 В / 314 А·ч",
+    maxInverterWatts: 3000,
+    peakVa: 4000,
+    price: 139440
+  },
+  // Существующие модели сохранены без изменения характеристик.
   models: [
     { id: "f1200", name: "FOSSiBOT F1200", capacityWh: 1024, maxWatts: 1200, eff: 0.85 },
     { id: "f2400", name: "FOSSiBOT F2400", capacityWh: 2048, maxWatts: 2400, eff: 0.85 },
@@ -45,11 +43,9 @@ const SITE_CONFIG = {
   ]
 };
 
-// Функция немедленной и отложенной гидратации данных на странице
 function applySiteConfig() {
   if (typeof document === 'undefined') return;
 
-  // 1. Телефоны
   document.querySelectorAll('[data-config="phoneDisplay"]').forEach(el => {
     el.textContent = SITE_CONFIG.contacts.phoneDisplay;
   });
@@ -58,26 +54,17 @@ function applySiteConfig() {
   });
   document.querySelectorAll('[data-config="phoneButtonHero"]').forEach(el => {
     el.setAttribute('href', `tel:${SITE_CONFIG.contacts.phoneTel}`);
-    el.innerHTML = `<span class="material-symbols-outlined text-[18px]">call</span> Позвонить: ${SITE_CONFIG.contacts.phoneDisplay}`;
+    el.textContent = `Позвонить: ${SITE_CONFIG.contacts.phoneDisplay}`;
   });
   document.querySelectorAll('[data-config="phoneButtonCalc"]').forEach(el => {
     el.setAttribute('href', `tel:${SITE_CONFIG.contacts.phoneTel}`);
-    el.innerHTML = `<span class="material-symbols-outlined text-[16px]">phone</span> Заказать подбор по телефону ${SITE_CONFIG.contacts.phoneDisplay}`;
+    el.textContent = `Обсудить подбор по телефону ${SITE_CONFIG.contacts.phoneDisplay}`;
   });
   document.querySelectorAll('[data-config="phoneButtonFooter"]').forEach(el => {
     el.setAttribute('href', `tel:${SITE_CONFIG.contacts.phoneTel}`);
-    el.textContent = `Вызвать инженера: ${SITE_CONFIG.contacts.phoneDisplay}`;
+    el.textContent = `Позвонить: ${SITE_CONFIG.contacts.phoneDisplay}`;
   });
 
-  // 2. Telegram
-  document.querySelectorAll('[data-config="telegramUser"]').forEach(el => {
-    el.textContent = SITE_CONFIG.contacts.telegramUser;
-  });
-  document.querySelectorAll('[data-config="telegramLink"]').forEach(el => {
-    el.setAttribute('href', SITE_CONFIG.contacts.telegramLink);
-  });
-
-  // 3. Реквизиты
   document.querySelectorAll('[data-config="entityName"]').forEach(el => {
     el.textContent = SITE_CONFIG.legal.entityName;
   });
@@ -89,7 +76,6 @@ function applySiteConfig() {
   });
 }
 
-// Запуск сразу и по готовности DOM
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', applySiteConfig);
 } else {
