@@ -1,0 +1,592 @@
+[
+  {
+    "url": "/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "FAQPage"
+      ]
+    ]
+  },
+  {
+    "url": "/zaryadnaya-stanciya-8-kvt/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Product",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/kak-vybrat-zaryadnuyu-stanciyu/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Article",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/vremya-raboty-ot-stancii/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Article",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-kvartiry/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Article",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-doma/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-dlya-biznesa/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/solnechnye-elektrostancii-pod-klyuch/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/kupit-zaryadnuyu-stanciyu/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/montazhnikam/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-dachi/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-kotla/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-nasosov/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-kafe/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-ofisa/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/sistemy-rezervnogo-pitaniya/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/podbor/",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/presentation.html",
+    "width": 390,
+    "scroll": 390,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": []
+  },
+  {
+    "url": "/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "FAQPage"
+      ]
+    ]
+  },
+  {
+    "url": "/zaryadnaya-stanciya-8-kvt/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Product",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/kak-vybrat-zaryadnuyu-stanciyu/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Article",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/vremya-raboty-ot-stancii/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Article",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-kvartiry/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Article",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-doma/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-dlya-biznesa/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/solnechnye-elektrostancii-pod-klyuch/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/kupit-zaryadnuyu-stanciyu/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/montazhnikam/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-dachi/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-kotla/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-nasosov/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-kafe/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/rezervnoe-pitanie-ofisa/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/sistemy-rezervnogo-pitaniya/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "Service",
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/podbor/",
+    "width": 1440,
+    "scroll": 1425,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": [
+      [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList"
+      ]
+    ]
+  },
+  {
+    "url": "/presentation.html",
+    "width": 1440,
+    "scroll": 1440,
+    "h1": 1,
+    "brokenImages": [],
+    "errors": [],
+    "ld": []
+  }
+]

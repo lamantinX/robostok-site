@@ -9,6 +9,7 @@ export const ROOT = path.dirname(SRC);
 /* Читает текст одинаково при любых переводах строк: Git в Windows может хранить файлы с CRLF. */
 export const read = (f) => fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 export const F = JSON.parse(read(path.join(SRC, 'facts.json')));
+export const OG_IMAGE = F.site + '/assets/img/og-u-powers.jpg?v=' + crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'assets/img/og-u-powers.jpg'))).digest('hex').slice(0, 8);
 
 const box = {};
 vm.runInNewContext(read(path.join(SRC, 'calc-core.js')) + ';this.RS=RS', box);
@@ -25,6 +26,8 @@ export const dateShort = (iso) => iso.split('-').reverse().join('.');
 export const price = RS.num(F.price) + ' ₽';
 export const plural = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? b : c);
 export const stock = `${F.stock} ${plural(F.stock, 'станция', 'станции', 'станций')}`;
+export const STOCK_SHORT = `всего ${stock} на ${dateShort(F.stockDate)}`;
+export const STOCK_NOTE = `На ${dateRu(F.stockDate)} года доступно всего ${stock}. Остаток общий, не по городам: перед покупкой уточните по телефону.`;
 export const PRODUCT = '/zaryadnaya-stanciya-8-kvt/';
 /** Публичная публикация продавца о станции; это источник, а не контакт для заявки. */
 export const PRODUCT_POST = 'https://t.me/robostok/13';
@@ -104,15 +107,83 @@ export const PAGES = {
   '/vremya-raboty-ot-stancii/': ['Время работы приборов', 'Холодильник, роутер, свет, котёл: часы и способ пересчитать под себя.'],
   '/rezervnoe-pitanie-kvartiry/': ['Для квартиры', 'Что реально запитать в многоэтажке и где поставить станцию.'],
   '/rezervnoe-pitanie-doma/': ['Для дома', 'Котёл, насос, септик: когда хватит станции, а когда нужна система в щите.'],
-  '/rezervnoe-pitanie-dlya-biznesa/': ['Для бизнеса', 'Кассы, витрины, аптечный холод и серверы.'],
+  '/rezervnoe-pitanie-dlya-biznesa/': ['Для бизнеса', 'Кассы, витрины, аптечный холод, общепит и офисы.'],
   '/solnechnye-elektrostancii-pod-klyuch/': ['Солнечные станции', 'Сколько вырабатывают панели в Донецке зимой и летом.'],
   '/podbor/': ['Подбор за 5 вопросов', 'Личный расчёт часов для ваших приборов без ввода телефона.'],
+  '/kupit-zaryadnuyu-stanciyu/': ['Купить и доставка', 'Донецк, ДНР, ЛНР, Запорожская и Херсонская области, юг России и вся РФ.'],
+  '/rezervnoe-pitanie-dachi/': ['Для дачи', 'Холодильник, свет, связь и котёл на даче: что увезти на зиму.'],
+  '/rezervnoe-pitanie-kotla/': ['Для котла', 'Газовая автоматика и насос: мощность, фазировка и запас энергии.'],
+  '/rezervnoe-pitanie-nasosov/': ['Для насосов', 'Пусковой ток скважинного и циркуляционного насоса, проверка до покупки.'],
+  '/rezervnoe-pitanie-kafe/': ['Для кафе и общепита', 'Касса, холод, свет и вентиляция: что реально запитать от станции.'],
+  '/rezervnoe-pitanie-ofisa/': ['Для офиса и связи', 'Серверы, рабочие места, интернет и видеонаблюдение без сети.'],
+  '/sistemy-rezervnogo-pitaniya/': ['Системы большей мощности', 'Стационарные системы 5–30 кВт·ч, три фазы, генератор и солнце.'],
+  '/montazhnikam/': ['Монтажникам', 'Подбор и поставка оборудования для электриков и монтажных бригад.'],
 };
 /* Короткие названия для шапки; страницы без него остаются в меню и подвале. */
 const NAV = ['Станция 8 кВт·ч', 'Как выбрать', 'Время работы', 'Квартира', 'Дом', 'Бизнес', 'Солнце'];
 export const next = (paths) => `<ul class="next">${paths.map((p) => `<li><a href="${p}">${PAGES[p][0]}</a><p>${PAGES[p][1]}</p></li>`).join('')}</ul>`;
 
-export const DELIVERY = 'Станции стоят в Донецке. Отправку транспортной компанией по России обсуждаем по вашему городу: до оплаты выясняем, примет ли перевозчик груз, сколько это стоит и сколько займёт.';
+export const DELIVERY = 'Станции находятся в Донецке; показ и самовывоз — по договорённости. Отправка транспортной компанией по России — по согласованию: до оплаты уточняем, примет ли перевозчик груз, тариф и сроки.';
+
+/** Плашка с наличием: общий остаток, без привязки к городу. */
+export const availability = () => `<p class="fine">Наличие: на ${dateRu(F.stockDate)} года доступно всего ${stock}. Остаток общий, не по городам. Перед покупкой уточните по телефону ${F.phone}.</p>`;
+
+export const AREA_SERVED = [
+  { '@type': 'City', name: 'Донецк' },
+  { '@type': 'AdministrativeArea', name: 'Донецкая Народная Республика' },
+  { '@type': 'City', name: 'Макеевка' },
+  { '@type': 'City', name: 'Мариуполь' },
+  { '@type': 'AdministrativeArea', name: 'Луганская Народная Республика' },
+  { '@type': 'City', name: 'Луганск' },
+  { '@type': 'City', name: 'Мелитополь' },
+  { '@type': 'City', name: 'Бердянск' },
+  { '@type': 'AdministrativeArea', name: 'Запорожская область' },
+  { '@type': 'AdministrativeArea', name: 'Херсонская область' },
+  { '@type': 'AdministrativeArea', name: 'Ростовская область' },
+  { '@type': 'AdministrativeArea', name: 'Краснодарский край' },
+  { '@type': 'AdministrativeArea', name: 'Ставропольский край' },
+  { '@type': 'Country', name: 'Россия' },
+];
+
+/** Регионы покупки и получения. В других городах нет складов и показов: отправка из Донецка по согласованию. */
+export const REGION_ROWS = [
+  ['Донецк', 'Показ и самовывоз по договорённости', 'Отправка ТК по РФ по согласованию', 'Квартира, дом, дача, котёл, холодильник, связь', 'Время показа, остаток, доставка'],
+  ['ДНР: Макеевка, Мариуполь и другие города', 'Показ в Донецке по договорённости', 'Отправка ТК по РФ по согласованию', 'Квартира, дом, дача, котёл, холодильник, связь', 'Город, терминал ТК, тариф и срок'],
+  ['ЛНР: Луганск и другие города', 'Показ в Донецке по договорённости', 'Отправка ТК по РФ по согласованию', 'Квартира, дом, дача, котёл, холодильник, связь', 'Город, терминал ТК, тариф и срок'],
+  ['Запорожская область: Мелитополь, Бердянск и другие города', 'Показ в Донецке по договорённости', 'Отправка ТК по РФ по согласованию', 'Квартира, дом, дача, котёл, холодильник, связь', 'Город, терминал ТК, тариф и срок'],
+  ['Херсонская область', 'Показ в Донецке по договорённости', 'Отправка ТК по РФ по согласованию', 'Квартира, дом, дача, котёл, холодильник, связь', 'Город, терминал ТК, тариф и срок'],
+  ['Юг России: Ростовская область, Краснодарский и Ставропольский края, Крым и другие регионы', 'Показ в Донецке по договорённости', 'Отправка ТК по РФ по согласованию', 'Квартира, дом, дача, котёл, холодильник, связь', 'Город, терминал ТК, тариф и срок'],
+  ['Москва, Санкт-Петербург и другие регионы России', 'Показ в Донецке по договорённости', 'Отправка ТК по РФ по согласованию', 'Все сценарии каталога', 'Город, терминал ТК, тариф и срок'],
+];
+
+export const regionMatrix = () => `<table class="tbl stack">
+<caption>Во всех направлениях можно обсудить оборудование для квартиры, дома, дачи, котла, насосов, холода, связи, офиса, торговли, общепита и других предприятий, поставку монтажникам, солнечные и стационарные системы. Возможность выезда и монтажа согласуется отдельно для конкретного объекта.</caption>
+<thead><tr><th>Город или регион</th><th>Показ и самовывоз</th><th>Отправка</th><th>Что уточняем до оплаты</th></tr></thead>
+<tbody>${REGION_ROWS.map(([r, s, d, t, q]) => `<tr><th scope="row">${r}</th><td data-l="Показ и самовывоз">${s}</td><td data-l="Отправка">${d}</td><td data-l="Что уточняем">${q}</td></tr>`).join('\n')}</tbody>
+</table>`;
+
+export const SCENARIO_ROWS = [
+  ['Квартира', `Холодильник, роутер, свет, зарядка телефонов; при 125 Вт — около ${hrs(125)} по расчёту`, 'Обогреватель, бойлер, варочная панель; при долгих отключениях нужен запас или подзарядка', '/rezervnoe-pitanie-kvartiry/'],
+  ['Дом', `Котёл, холодильник, роутер и свет; при 225 Вт — около ${hrs(225)} по расчёту`, 'Скважинный насос, септик, три фазы — система в щите после замера пусковых токов', '/rezervnoe-pitanie-doma/'],
+  ['Дача', 'Холодильник, свет, связь, газовая автоматика; станцию можно перевезти', 'Электрическое отопление, насос без проверки пуска; зимой батарею не заряжают при минусе', '/rezervnoe-pitanie-dachi/'],
+  ['Котёл', 'Газовая автоматика с насосом около 100 Вт; нужны заземление, фазировка и проверка требований производителя', 'Электрокотёл и электрический обогрев; мощные насосные группы', '/rezervnoe-pitanie-kotla/'],
+  ['Насосы', 'Циркуляционный или бытовой насос малой мощности после проверки пуска', 'Скважинный, дренажный или канализационный насос с большим пусковым током: нужно измерение и система в щите', '/rezervnoe-pitanie-nasosov/'],
+  ['Холодильник', '60 Вт в среднем — около 72 ч; пуск компрессора проверяют на станции', 'Морозильные лари и витрины с частым пуском — замер и запас инвертора', '/vremya-raboty-ot-stancii/'],
+  ['Связь', 'Роутер, терминал оптики, телефон и зарядка: 15–30 Вт; часы считают по формуле', 'Серверная стойка, мощные передатчики и оборудование с большим потреблением', '/rezervnoe-pitanie-ofisa/#svyaz'],
+  ['Офисы', 'Рабочие места, сервер, коммутатор, камеры; 8 кВт·ч хватает на несколько часов', 'Серверная с кондиционированием и много стоек — стационарная система', '/rezervnoe-pitanie-ofisa/'],
+  ['Торговля', 'Касса, терминал, связь, свет; витрины — после замера пускового тока', 'Много витрин и морозильных ларей, одновременный пуск компрессоров — система в щите', '/rezervnoe-pitanie-dlya-biznesa/'],
+  ['Общепит', 'Касса, холодильники, свет, Wi-Fi, камеры; мощность кухонной техники уточняют по шильдику', 'Электрические плиты, духовки, проточные нагреватели и мощная вытяжка', '/rezervnoe-pitanie-kafe/'],
+  ['Другие предприятия', 'Склад, салон, клиника, производственный участок — после расчёта нагрузок', 'Станки, компрессоры, трёхфазное оборудование — стационарная система по проекту', '/rezervnoe-pitanie-dlya-biznesa/#drugie'],
+  ['Монтажники', 'Подбор U-Powers и стационарных систем, спецификации, условия сотрудничества', 'Проектные и монтажные работы согласуют отдельно; партнёрские условия обсуждают индивидуально', '/montazhnikam/'],
+  ['Солнечные решения', 'У U-Powers есть вход MPPT до 4 кВт; панели подбирают по допустимому напряжению и току', 'Обычный сетевой инвертор отключается вместе с сетью; для резерва подбирают подходящую гибридную схему', '/solnechnye-elektrostancii-pod-klyuch/'],
+  ['Более мощные решения', 'U-Powers: батарея 8 кВт·ч, максимум инвертора по каталогу 3 кВт; длительная мощность не указана', 'Стационарный инвертор нужной мощности и батареи 5–30 кВт·ч и выше; одна или три фазы. Состав и цена по смете', '/sistemy-rezervnogo-pitaniya/'],
+];
+
+export const scenarioMatrix = () => `<table class="tbl stack">
+<caption>Выбор по отдельным нагрузкам. Часы — расчётная оценка по формуле 8000 × 0,9 × 0,9 ÷ (нагрузка + 30 Вт), без подзарядки. Совместимость и пуск проверяют отдельно.</caption>
+<thead><tr><th>Задача</th><th>U-Powers и отдельные нагрузки</th><th>Что проверить или подобрать отдельно</th><th>Подробнее</th></tr></thead>
+<tbody>${SCENARIO_ROWS.map(([s, a, b, u]) => `<tr><th>${s}</th><td data-l="U-Powers 8 кВт·ч">${a}</td><td data-l="Другое решение">${b}</td><td data-l="Подробнее"><a href="${u}">${PAGES[u.split('#')[0].split('?')[0]] ? PAGES[u.split('#')[0].split('?')[0]][0] : 'Открыть'}</a></td></tr>`).join('\n')}</tbody>
+</table>`;
 
 const mark = '<svg viewBox="0 0 34 38" aria-hidden="true"><path d="M14.6 1.2a4.8 4.8 0 0 1 4.8 0l11.7 6.7a4.8 4.8 0 0 1 2.4 4.2v13.8a4.8 4.8 0 0 1-2.4 4.2l-11.7 6.7a4.8 4.8 0 0 1-4.8 0L2.9 30.100a4.800 4.800 0 0 1-2.400-4.200V12.100a4.800 4.800 0 0 1 2.400-4.200z" fill="#17605c"/><path d="M8.500 11.500h11.300a5.200 5.200 0 0 1 0 10.400h-3.600l9 9.600M10.700 16.500v13" fill="none" stroke="#fff" stroke-width="4.200"/></svg>'.replace(/(\.\d)00/g, '$1');
 export const MARK = mark;
@@ -131,12 +202,19 @@ export function nbsp(html) {
 
 export const ORG = {
   '@type': 'Organization', '@id': F.site + '/#organization', name: F.brand, alternateName: 'Robostok', url: F.site + '/',
+  description: 'Продажа зарядных станций Blue Carbon U-Powers и подбор систем резервного электропитания. Показ в Донецке, отправка транспортной компанией по России по согласованию.',
   logo: F.site + '/assets/img/logo-512.png', telephone: F.tel, legalName: F.entity, taxID: F.inn,
   address: { '@type': 'PostalAddress', addressLocality: 'Донецк', addressCountry: 'RU' },
+  areaServed: AREA_SERVED,
+  knowsAbout: ['зарядные станции', 'резервное электропитание', 'аккумуляторы LiFePO4', 'инверторы', 'солнечные электростанции', 'газовые котлы', 'скважинные насосы'],
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: F.tel, availableLanguage: 'ru' },
   ...(F.telegram ? { sameAs: ['https://t.me/' + F.telegram] } : {}),
 };
-export const article = (p) => ({ '@type': 'Article', '@id': F.site + p.path + '#article', headline: p.h1, description: p.desc, inLanguage: 'ru', datePublished: p.published || F.updated, dateModified: F.updated, image: F.site + '/assets/img/u-powers-kuhnya.jpg', author: { '@id': F.site + '/#organization' }, publisher: { '@id': F.site + '/#organization' }, mainEntityOfPage: F.site + p.path });
+export const article = (p) => ({ '@type': 'Article', '@id': F.site + p.path + '#article', headline: p.h1, description: p.desc, inLanguage: 'ru', datePublished: p.published || F.updated, dateModified: F.updated, image: F.site + '/assets/img/u-powers-kuhnya.jpg', author: { '@id': F.site + '/#organization' }, publisher: { '@id': F.site + '/#organization' }, mainEntityOfPage: F.site + p.path, spatialCoverage: AREA_SERVED });
+export const plain = (s) => String(s).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&laquo;/g, '«').replace(/&raquo;/g, '»').replace(/&mdash;/g, '—').replace(/&minus;/g, '−').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+/** FAQPage для поисковых и ИИ-систем: те же вопросы и ответы, что видны на странице. */
+export const faqLd = (path, items) => ({ '@type': 'FAQPage', '@id': F.site + path + '#faq', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+export const serviceLd = (p, type) => ({ '@type': 'Service', '@id': F.site + p.path + '#service', name: p.h1, serviceType: type, description: p.desc, url: F.site + p.path, provider: { '@id': F.site + '/#organization' }, areaServed: AREA_SERVED });
 
 export const crumbs = (p) => `<nav class="crumbs" aria-label="Путь"><a href="/">Главная</a> / <span aria-current="page">${PAGES[p.path][0]}</span></nav>`;
 export const pageHead = (p, lead, act = '') => `<div class="page-head"><div class="wrap">${crumbs(p)}<h1>${p.h1}</h1><p class="answer">${lead}</p>${act}</div></div>`;
@@ -169,7 +247,7 @@ ${p.noindex ? '' : `<meta property="og:type" content="${p.og || 'website'}">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${p.title.replace(/ \| Робосток$/, '')}">
 <meta property="og:description" content="${p.desc}">
-<meta property="og:image" content="${F.site}/assets/img/og-u-powers.jpg">
+<meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
