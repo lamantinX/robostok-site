@@ -134,8 +134,9 @@
     sys.hidden = a.kind === 'fit';
     sys.firstElementChild.href = '/sistemy-rezervnogo-pitaniya/';
     sys.firstElementChild.textContent = 'Системы резервного питания большей мощности';
-    $('[data-call]').textContent = a.kind === 'no' ? 'Позвонить и обсудить систему' : 'Позвонить и записаться на показ';
-    set('where', a.city.value === 'donetsk' ? 'Показ и самовывоз в Донецке по договорённости.' : 'Показ в Донецке по договорённости. Отправка ТК по России по согласованию: тариф и срок уточняются до оплаты.');
+    var local = a.city.value === 'donetsk';
+    $('[data-call]').textContent = a.kind === 'no' ? 'Позвонить и обсудить систему' : local ? 'Позвонить и записаться на показ' : 'Позвонить и обсудить отправку';
+    set('where', local ? root.dataset.pickup : root.dataset.shipping);
     set('when', { now: 'Перед поездкой уточните остаток по телефону.', later: 'Не спешите: сохраните расчёт и проверьте приборы по списку ниже.' }[a.when.value] || 'Перед поездкой уточните остаток и договоритесь о времени.');
 
     all('[data-if]').forEach(function (li) { li.hidden = !li.dataset.if.split(' ').some(function (k) { return a.has[k]; }); });

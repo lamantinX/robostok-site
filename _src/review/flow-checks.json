@@ -1,1 +1,93 @@
-{"state":"result","load":"225 Вт","hours":"≈ 25 ч","where":"Показ в Донецке по договорённости. Отправка ТК по России по согласованию: тариф и срок уточняются до оплаты.","call":"tel:+79495382346","smsHasSelectedCity":true,"url":"http://127.0.0.1:8317/podbor/?utm_source=yandex&utm_campaign=geo-review&yclid=12345","canonical":"https://robostok.ru/podbor/","externalRequests":[],"width":390,"scroll":390}
+{
+  "landingChecks": [
+    {
+      "path": "/",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/"
+    },
+    {
+      "path": "/zaryadnaya-stanciya-8-kvt/",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/zaryadnaya-stanciya-8-kvt/"
+    },
+    {
+      "path": "/kak-vybrat-zaryadnuyu-stanciyu/",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/kak-vybrat-zaryadnuyu-stanciyu/"
+    },
+    {
+      "path": "/vremya-raboty-ot-stancii/",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/vremya-raboty-ot-stancii/"
+    },
+    {
+      "path": "/rezervnoe-pitanie-kvartiry/",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/rezervnoe-pitanie-kvartiry/"
+    },
+    {
+      "path": "/rezervnoe-pitanie-doma/",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/rezervnoe-pitanie-doma/"
+    },
+    {
+      "path": "/rezervnoe-pitanie-dlya-biznesa/",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/rezervnoe-pitanie-dlya-biznesa/"
+    },
+    {
+      "path": "/solnechnye-elektrostancii-pod-klyuch/",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/solnechnye-elektrostancii-pod-klyuch/"
+    },
+    {
+      "path": "/podbor/",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/podbor/"
+    },
+    {
+      "path": "/presentation.html",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/presentation.html"
+    },
+    {
+      "path": "/kupit-zaryadnuyu-stanciyu/",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/kupit-zaryadnuyu-stanciyu/"
+    },
+    {
+      "path": "/presentation/",
+      "query": "utm_source=yandex&utm_medium=cpc&utm_campaign=pr6-review&yclid=12345",
+      "canonical": "https://robostok.ru/presentation.html"
+    }
+  ],
+  "anchorChecks": 8,
+  "quizReachedFromPurchase": true,
+  "quiz": [
+    {
+      "city": "berdyansk",
+      "load": "225 Вт",
+      "hours": "≈ 25 ч",
+      "offer": "139 440 ₽ всего 27 станций на 29.12.2026, остаток общий",
+      "where": "Отправка транспортной компанией по России по согласованию. До оплаты уточняем у перевозчика приём груза, тариф и сроки.",
+      "cta": "Позвонить и обсудить отправку",
+      "call": "tel:+79495382346",
+      "smsCorrectCity": true,
+      "smsActivated": false,
+      "callActivated": false
+    },
+    {
+      "city": "donetsk",
+      "load": "225 Вт",
+      "hours": "≈ 25 ч",
+      "offer": "139 440 ₽ всего 27 станций на 29.12.2026, остаток общий",
+      "where": "Показ и самовывоз в Донецке по договорённости.",
+      "cta": "Позвонить и записаться на показ",
+      "call": "tel:+79495382346",
+      "smsCorrectCity": true,
+      "smsActivated": false,
+      "callActivated": false
+    }
+  ],
+  "outsideRequestsBeforeConsentOrAfterRefusal": []
+}

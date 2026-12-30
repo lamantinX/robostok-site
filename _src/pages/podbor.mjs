@@ -1,4 +1,4 @@
-import { F, call, img, price, stock, dateShort, LOADS, LOADS_BIZ, FORMULA, PRODUCT, STOCK_NOTE } from '../lib.mjs';
+import { F, call, img, price, stock, dateShort, LOADS, LOADS_BIZ, FORMULA, PRODUCT, STOCK_NOTE, PICKUP, SHIPPING, DELIVERY } from '../lib.mjs';
 
 /* Ключи нужны скрипту, чтобы узнать набор «котёл, холодильник, свет» и приборы с тяжёлым пуском. */
 const KEYS = { 'Холодильник': 'fridge', 'Роутер': 'router', 'Свет, 5 светодиодных ламп': 'light', 'Газовый котёл с насосом': 'boiler', 'Холодильная витрина': 'case' };
@@ -9,10 +9,10 @@ const radios = (group, list) => list.map(([v, n, said]) => `<label class="pick">
 const step = (n, title, hint, body) => `<fieldset data-step="${n}" aria-describedby="q-hint-${n}" hidden><legend><h2 tabindex="-1">${title}</h2></legend><p class="q-hint" id="q-hint-${n}">${hint}</p>
 ${body}
 </fieldset>`;
-const offer = `${price} за станцию. ${F.stock > 0 ? STOCK_NOTE : 'Наличие уточняйте по телефону.'} Показ в Донецке по договорённости, отправка ТК по России по согласованию.`;
+const offer = `${price} за станцию. ${F.stock > 0 ? STOCK_NOTE : 'Наличие уточняйте по телефону.'} ${DELIVERY}`;
 
 const p = { path: '/podbor/', h1: 'Сколько часов ваш дом проработает без света?' };
-const body = `<div class="quiz" data-quiz data-state="start" data-tel="${F.tel}" data-phone="${F.phone}" data-site="${F.site.replace('https://', '')}">
+const body = `<div class="quiz" data-quiz data-state="start" data-tel="${F.tel}" data-phone="${F.phone}" data-site="${F.site.replace('https://', '')}" data-pickup="${PICKUP}" data-shipping="${SHIPPING}">
 <div class="hero q-hero"><div class="hero-in">
 <div class="hero-text">
 <h1>${p.h1}</h1>
@@ -33,7 +33,7 @@ ${box('Электрообогрев или бойлер', 'большой рас
 <label class="q-num">Другое, Вт<input class="ym-disable-keys" data-extra type="number" min="0" max="50000" step="1" inputmode="numeric" placeholder="0" aria-describedby="q-err"></label>`)}
 ${step(3, 'На сколько часов нужен резерв?', 'Сколько обычно нет света подряд.', radios('need', [[4, '4 часа'], [8, '8 часов'], [12, '12 часов'], [24, '24 часа'], ['other', 'Другое время']]) + `
 <label class="q-num">Другое время, часов<input class="ym-disable-keys" data-other type="number" min="1" max="240" step="1" inputmode="numeric" placeholder="36" aria-describedby="q-err"></label>`)}
-${step(4, 'В каком вы городе?', 'Станции находятся в Донецке; показ и самовывоз — по договорённости, отправка ТК по России по согласованию.', radios('city', [['donetsk', 'Донецк'], ['makeevka', 'Макеевка'], ['mariupol', 'Мариуполь'], ['lugansk', 'Луганск'], ['melitopol', 'Мелитополь'], ['berdyansk', 'Бердянск'], ['zaporozhye', 'Запорожская область'], ['kherson', 'Херсонская область'], ['south', 'Юг России'], ['russia', 'Другой регион России']]))}
+${step(4, 'В каком вы городе?', DELIVERY, radios('city', [['donetsk', 'Донецк'], ['makeevka', 'Макеевка'], ['mariupol', 'Мариуполь'], ['lugansk', 'Луганск'], ['melitopol', 'Мелитополь'], ['berdyansk', 'Бердянск'], ['zaporozhye', 'Запорожская область'], ['kherson', 'Херсонская область'], ['south', 'Юг России'], ['russia', 'Другой регион России']]))}
 ${step(5, 'Когда нужна станция?', 'Последний вопрос, дальше расчёт.', radios('when', [['now', 'Сейчас', 'станция нужна сейчас'], ['month', 'В этом месяце', 'станция нужна в этом месяце'], ['later', 'Присматриваюсь', 'пока присматриваюсь']]))}
 <p class="q-err" id="q-err" data-err role="alert"></p>
 <div class="q-nav"><button class="q-back" type="button" data-back>Назад</button><button class="btn" type="button" data-next>Дальше</button></div>

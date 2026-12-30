@@ -48,7 +48,7 @@ ${row('Сервер, камеры и рабочее место', 400, 'Для о
 </div></section>
 <section class="sec tint"><div class="wrap">
 <div class="head"><h2>Цена, наличие и доставка</h2></div>
-<div class="prose"><p><strong>${price} за станцию Blue Carbon U-Powers 8 кВт·ч.</strong> ${STOCK_NOTE}</p><p>${DELIVERY} Показ и самовывоз — в Донецке по договорённости; доставка в ДНР, ЛНР, Запорожскую и Херсонскую области, на юг России и в другие регионы — по согласованию с перевозчиком.</p></div>
+<div class="prose"><p><strong>${price} за станцию Blue Carbon U-Powers 8 кВт·ч.</strong> ${STOCK_NOTE}</p><p>${DELIVERY} <a href="/kupit-zaryadnuyu-stanciyu/#geo">Направления и порядок отправки</a>.</p></div>
 <div style="margin-top:28px">${next(['/rezervnoe-pitanie-dlya-biznesa/', PRODUCT, '/rezervnoe-pitanie-ofisa/', '/sistemy-rezervnogo-pitaniya/', '/kupit-zaryadnuyu-stanciyu/'])}</div>
 </div></section>
 <section class="sec cut" id="faq"><div class="wrap"><div class="head"><h2>Вопросы общепита</h2></div>
@@ -103,7 +103,7 @@ ${row('Касса, терминал и компьютер', 120, 'Для неб�
 </div></section>
 <section class="sec tint"><div class="wrap">
 <div class="head"><h2>Цена, наличие и доставка</h2></div>
-<div class="prose"><p><strong>${price} за станцию Blue Carbon U-Powers 8 кВт·ч.</strong> ${STOCK_NOTE}</p><p>${DELIVERY} Показ и самовывоз — в Донецке по договорённости; доставка в ДНР, ЛНР, Запорожскую и Херсонскую области, на юг России и в другие регионы — по согласованию с перевозчиком.</p></div>
+<div class="prose"><p><strong>${price} за станцию Blue Carbon U-Powers 8 кВт·ч.</strong> ${STOCK_NOTE}</p><p>${DELIVERY} <a href="/kupit-zaryadnuyu-stanciyu/#geo">Направления и порядок отправки</a>.</p></div>
 <div style="margin-top:28px">${next([PRODUCT, '/rezervnoe-pitanie-dlya-biznesa/', '/rezervnoe-pitanie-kafe/', '/sistemy-rezervnogo-pitaniya/', '/kupit-zaryadnuyu-stanciyu/'])}</div>
 </div></section>
 <section class="sec cut" id="faq"><div class="wrap"><div class="head"><h2>Вопросы об офисе и связи</h2></div>

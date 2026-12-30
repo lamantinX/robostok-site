@@ -1,4 +1,4 @@
-import { F, RS, price, dateRu, dateShort, call, tg, img, calcWithOthers, faq, faqLd, next, end, hrs, DELIVERY, STOCK_NOTE, STOCK_SHORT, PRODUCT, AREA_SERVED, regionMatrix, scenarioMatrix } from '../lib.mjs';
+import { F, RS, price, call, tg, img, calcWithOthers, faq, faqLd, next, end, hrs, DELIVERY, STOCK_NOTE, STOCK_SHORT, PRODUCT, AREA_SERVED, regionList, scenarioMatrix } from '../lib.mjs';
 const updated = F.updated;
 
 const faqs = [
@@ -67,18 +67,15 @@ ${[['Роутер и свет', 65], ['Холодильник, роутер и �
 </div></section>
 
 <section class="sec cut" id="geo"><div class="wrap">
-<div class="head"><h2>Купить в Донецке и с доставкой по России</h2><p>Показ и самовывоз — в Донецке по договорённости. В другие города отправляем транспортной компанией по согласованию: тариф и сроки уточняются до оплаты.</p></div>
+<div class="head"><h2>Покупка и получение станции</h2><p>${DELIVERY}</p></div>
 <div class="two">
+<div><h3>Направления для согласования</h3>${regionList()}</div>
 <div class="prose">
-<p><strong>${DELIVERY}</strong></p>
-<p>Отправка обсуждается для Донецка, ДНР (Макеевка, Мариуполь и другие города), ЛНР (Луганск и другие города), Запорожской области (Мелитополь, Бердянск и другие города), Херсонской области, юга России (Ростовская область, Краснодарский и Ставропольский края, Крым и другие регионы), Москвы, Санкт-Петербурга и других регионов России.</p>
-<p>Складов, офисов и показов в других городах нет. ${STOCK_NOTE}</p>
-<p><a class="btn" href="/kupit-zaryadnuyu-stanciyu/">Условия покупки, доставка и матрица регионов</a></p>
+<h3>Что сообщить при звонке</h3>
+<p>Назовите город и удобный терминал, если уже выбрали его. Для подбора добавьте список приборов и желаемое время работы.</p>
+<p><a href="/kupit-zaryadnuyu-stanciyu/">Условия покупки и порядок отправки</a></p>
 </div>
-<div><h3>Что обсудить до оплаты</h3><ul class="list"><li>город и удобный терминал транспортной компании;</li><li>список приборов и сколько часов обычно нет света;</li><li>нужен ли показ в Донецке или отправка;</li><li>доставку, подъём и подключение: масса 68,6 кг;</li><li>оплату, гарантию и возврат.</li></ul></div>
 </div>
-<div style="margin-top:28px">${regionMatrix()}</div>
-<p class="fine" style="margin-top:14px">Строки таблицы не означают склад или представительство в городе. Показ и самовывоз — только в Донецке по договорённости; отправка ТК по России по согласованию.</p>
 </div></section>
 
 <section class="sec" id="scenarios"><div class="wrap">
@@ -112,7 +109,7 @@ ${end('Назовите приборы, посчитаем часы', `Звон�
 export default {
   path: '/', h1: 'Резервное питание при отключениях: станция на 8 кВт·ч', lastmod: updated, updated,
   title: 'Робосток — зарядные станции и резервное питание: Донецк и доставка по РФ',
-  desc: `Blue Carbon U-Powers 8 кВт·ч — ${price}. Резервное питание квартиры, дома, дачи и бизнеса. Показ в Донецке, отправка ТК по России по согласованию. ${F.stock} всего на ${dateShort(F.stockDate)}.`,
+  desc: `Blue Carbon U-Powers 8 кВт·ч — ${price}. Показ в Донецке по договорённости, отправка ТК по России по согласованию. Наличие: ${STOCK_SHORT}.`,
   body,
   ld: [
     { '@type': 'WebPage', '@id': F.site + '/#webpage', url: F.site + '/', name: 'Робосток — зарядные станции и резервное питание', description: `Blue Carbon U-Powers 8 кВт·ч — ${price}. Показ в Донецке, отправка ТК по России по согласованию.`, inLanguage: 'ru', about: { '@id': F.site + PRODUCT + '#u-powers-8' }, spatialCoverage: AREA_SERVED },

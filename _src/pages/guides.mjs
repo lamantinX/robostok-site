@@ -47,7 +47,7 @@ choose.body = `${pageHead(choose, 'Сложите среднюю мощност�
 </div></div>
 <section class="sec tint"><div class="wrap">
 <div class="head"><h2>Какая ёмкость нужна</h2><p>Для отключения на 12 часов, с запасом 25% на холод и износ батареи.</p></div>
-<table class="tbl"><thead><tr><th>Набор</th><th class="n">Нагрузка</th><th class="n">Ёмкость</th></tr></thead><tbody>
+<table class="tbl stack"><thead><tr><th>Набор</th><th class="n">Нагрузка</th><th class="n">Ёмкость</th></tr></thead><tbody>
 ${[['Роутер и свет', 65], ['Холодильник, роутер, свет', 125], ['И газовый котёл с насосом', 225], ['И телевизор с ноутбуком', 385]].map(([n, w]) => `<tr><th>${n}</th><td class="n" data-l="Нагрузка">${w} Вт</td><td class="n" data-l="Ёмкость">от ${(Math.ceil((w + 30) * 12 * 1.25 / 0.81 / 100) / 10).toFixed(1).replace('.', ',')} кВт·ч</td></tr>`).join('')}
 </tbody></table>
 <p class="fine" style="margin-top:18px">Формула: (нагрузка + 30 Вт) × 12 ч × 1,25 ÷ 0,81. Если свет дают ненадолго, ёмкость берут больше: станция может не успеть зарядиться.</p>

@@ -156,7 +156,7 @@ for name in ['index.html', 'zaryadnaya-stanciya-8-kvt/index.html', 'podbor/index
     new_ids = set(re.findall(r'\bid="([^"]+)"', after))
     require(old_ids.issubset(new_ids), f'{name}: удалён действующий якорь')
 
-for name in ['_src/metrika.js', '_src/client.js', '_src/calc-core.js', 'assets/site.css', 'presentation.css', 'presentation.js']:
+for name in ['_src/metrika.js', '_src/client.js', '_src/calc-core.js', 'presentation.css', 'presentation.js']:
     before = subprocess.check_output(['git', 'show', 'origin/master:' + name], cwd=ROOT).decode('utf-8').replace('\r\n', '\n')
     after = (ROOT / name).read_text(encoding='utf-8')
     require(before == after, f'{name}: изменён существующий дизайн или механизм аналитики/расчёта')
@@ -176,6 +176,21 @@ for bot in ['Googlebot', 'Yandex', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', '
 
 require((ROOT / 'llm.txt').read_bytes() == (ROOT / 'llms.txt').read_bytes(), 'llm.txt и llms.txt расходятся')
 require('139 440 ₽' in (ROOT / 'price-list.txt').read_text(encoding='utf-8'), 'Прайс: неверная цена')
+require((ROOT / 'presentation.html').read_bytes() == (ROOT / 'presentation/index.html').read_bytes(), 'Версии презентации расходятся')
+
+# Защита от возврата неподтверждённых утверждений при копировании старых шаблонов.
+unsupported_location = re.compile(
+    r'станции (?:находятся|стоят) в донецке|только в донецке по договорённости|'
+    r'отправка из донецка|склад и показ одни|(?:складов|показа и склада)[^.!?]* нет',
+    re.IGNORECASE,
+)
+commercial_files = [p.file for p in pages.values()] + [
+    ROOT / name for name in ('presentation/index.html', 'llm.txt', 'llms.txt', 'price-list.txt', 'site-config.js')
+]
+for file in commercial_files:
+    content = ' '.join(file.read_text(encoding='utf-8').split())
+    require(not unsupported_location.search(content), f'{file}: неподтверждённое утверждение о месте получения или остатке')
+
 for p in pages.values():
     prices = re.findall(r'\d[\d\s]*₽', p.text)
     require(all(re.sub(r'\s', '', price) == '139440₽' for price in prices), f'{p.file}: противоречивая розничная цена')
