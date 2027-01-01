@@ -13,7 +13,8 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-condensed-750.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=1500fded">
+<link rel="stylesheet" href="/assets/site.css?v=8c75aacc">
+<script src="/assets/metrika.js?v=692e1289" data-id="115637304" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -29,22 +30,24 @@
 <h2>Калькулятор и подбор станции</h2>
 <p>Часы считает ваш браузер. Ответы не отправляются нам и не сохраняются: после обновления страницы они пропадут.</p>
 <p>Кнопка «Отправить расчёт по SMS» открывает приложение сообщений с готовым текстом. Мы получим его и ваш номер, только если вы сами отправите сообщение. То же со звонком: номер мы увидим, когда вы позвоните.</p>
+<h2 id="lead-consent">Согласие на обработку данных заявки</h2>
+<p>Я даю согласие ИП Орлов Дмитрий Валериевич (ИНН 930901079909) на получение, использование и хранение моего имени, телефона и города для расчёта доставки и ответа на мой запрос. Согласие действует до обработки запроса или до отзыва. Для отзыва можно связаться с продавцом по номеру <a href="tel:+79495382346" data-place="privacy-consent">+7 949 538‑23‑46</a>.</p>
+<p>Сайт подготавливает текст в браузере. Продавец получает данные по SMS, когда вы отправите сообщение со своего телефона.</p>
 <h2>Яндекс Метрика</h2>
-<p>Мы хотим знать, сколько людей приходит на сайт и сколько из них звонит. Для этого подключена Яндекс Метрика, сервис компании «Яндекс», счётчик № 115637304. Она загружается, только если вы нажали «Согласен». Без согласия и при отказе сайт к ней не обращается.</p>
-<p>После согласия Яндекс получает:</p>
+<p>Яндекс Метрика, счётчик № 115637304, загружается при открытии страницы. Счётчик использует Вебвизор (запись действий на странице), карту кликов и учёт переходов по ссылкам.</p>
+<p>Яндекс получает:</p>
 <ul>
 <li>адрес и заголовок страницы, рекламные метки в адресе и источник перехода;</li>
 <li>IP-адрес, сведения о браузере и системе, язык, часовой пояс и размер экрана;</li>
-<li>события: начало подбора, пройденные шаги, показ расчёта, нажатия на телефон, SMS и копирование, первое использование калькулятора. К событию добавляется место кнопки на странице, например «шапка» или «подбор».</li>
+<li>события: использование калькулятора и подбора, клики по телефону и Telegram, подготовка SMS, копирование расчёта. К событию может добавляться место кнопки на странице.</li>
 </ul>
-<p>Ваши ответы, город, введённые числа и текст расчёта мы в Метрику не передаём. Вебвизор, то есть запись действий на странице, и карта кликов в нашем счётчике выключены.</p>
+<p>Имя, телефон, город и текст SMS не передаются в цели Метрики. Запись ввода и отправки формы заявки отключена разметкой сайта.</p>
 <p>Данные обрабатывает «Яндекс» по <a href="https://yandex.ru/legal/confidential/" rel="noopener">своей политике конфиденциальности</a>.</p>
-<h2>Cookie</h2>
-<p>После согласия Метрика сохраняет в браузере cookie и записи, их имена начинаются с _ym. По ним она отличает новых посетителей от вернувшихся. Яндекс может ставить и свои cookie на своих доменах.</p>
-<p>Ваш ответ хранится в памяти браузера под именем rs_metrika, чтобы не спрашивать снова.</p>
-<h2>Как отозвать согласие</h2>
-<p>Нажмите кнопку ниже и выберите «Отказаться». Страница перезагрузится уже без Метрики, а её cookie и записи на нашем сайте будут удалены. То, что Яндекс получил раньше, это не удаляет. Cookie на доменах Яндекса можно удалить в настройках браузера.</p>
-<p><button class="q-back" type="button" data-consent hidden>Изменить выбор</button></p>
+<h2 id="cookies">Cookie</h2>
+<p>Метрика сохраняет в браузере cookie и записи с именами, которые начинаются с _ym. По ним она отличает новых посетителей от вернувшихся. Яндекс может ставить cookie и на своих доменах.</p>
+<p>Метрику можно отключить для этого браузера. После перезагрузки сайт перестанет загружать счётчик, а его cookie и записи на нашем сайте будут удалены. Выбор хранится в браузере под именем rs_metrika. Ранее собранные данные остаются у Яндекса.</p>
+<p><button class="q-back" type="button" data-metrika-toggle hidden>Настройки Метрики</button></p>
+<p role="status" data-metrika-status></p>
 <h2>Хостинг</h2>
 <p>Сайт размещён на GitHub Pages. Как любой хостинг, он получает технические данные запроса, в том числе IP-адрес.</p>
 <h2>Вопросы</h2>
@@ -53,12 +56,11 @@
 </main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/"><svg viewBox="0 0 34 38" aria-hidden="true"><path d="M14.6 1.2a4.8 4.8 0 0 1 4.8 0l11.7 6.7a4.8 4.8 0 0 1 2.4 4.2v13.8a4.8 4.8 0 0 1-2.4 4.2l-11.7 6.7a4.8 4.8 0 0 1-4.8 0L2.9 30.1a4.8 4.8 0 0 1-2.4-4.2V12.1a4.8 4.8 0 0 1 2.4-4.2z" fill="#17605c"/><path d="M8.5 11.5h11.3a5.2 5.2 0 0 1 0 10.4h-3.6l9 9.6M10.7 16.5v13" fill="none" stroke="#fff" stroke-width="4.2"/></svg>Робосток</a><p>Зарядные станции и резервное электропитание. Донецк, отправка по России обсуждается по городу.</p>
-<p class="legal">ИП Орлов Дмитрий Валериевич, ИНН 930901079909. Страница обновлена 30 декабря 2026 года.</p></div>
+<p class="legal">ИП Орлов Дмитрий Валериевич, ИНН 930901079909</p><p class="legal">Страница обновлена 30 декабря 2026 года.</p></div>
 <div><ul><li><a href="/zaryadnaya-stanciya-8-kvt/">Станция 8 кВт·ч</a></li><li><a href="/kak-vybrat-zaryadnuyu-stanciyu/">Как выбрать станцию</a></li><li><a href="/vremya-raboty-ot-stancii/">Время работы приборов</a></li><li><a href="/rezervnoe-pitanie-kvartiry/">Для квартиры</a></li><li><a href="/rezervnoe-pitanie-doma/">Для дома</a></li><li><a href="/rezervnoe-pitanie-dlya-biznesa/">Для бизнеса</a></li><li><a href="/solnechnye-elektrostancii-pod-klyuch/">Солнечные станции</a></li><li><a href="/podbor/">Подбор за 5 вопросов</a></li><li><a href="/kupit-zaryadnuyu-stanciyu/">Купить и доставка</a></li><li><a href="/rezervnoe-pitanie-dachi/">Для дачи</a></li><li><a href="/rezervnoe-pitanie-kotla/">Для котла</a></li><li><a href="/rezervnoe-pitanie-nasosov/">Для насосов</a></li><li><a href="/rezervnoe-pitanie-kafe/">Для кафе и общепита</a></li><li><a href="/rezervnoe-pitanie-ofisa/">Для офиса и связи</a></li><li><a href="/sistemy-rezervnogo-pitaniya/">Системы большей мощности</a></li><li><a href="/montazhnikam/">Монтажникам</a></li></ul></div>
-<div><ul><li><a href="tel:+79495382346" data-place="footer">+7 949 538-23-46</a></li><li><a href="/#calculator">Рассчитать время работы</a></li><li><a href="/presentation.html">Презентация решений</a></li><li><a href="/privacy/" aria-current="page">Конфиденциальность и cookie</a></li></ul></div>
-</div></div></footer>
-<aside class="dock" aria-label="Цена и звонок"><b>139 440 ₽</b><a class="btn" href="tel:+79495382346" data-place="dock">Позвонить</a></aside>
-<script src="/assets/site.js?v=2bcde91a" defer></script>
-<script src="/assets/metrika.js?v=de68a995" data-id="115637304" defer></script>
+<div><ul><li><a href="tel:+79495382346" data-place="footer">+7 949 538-23-46</a></li><li><a href="https://t.me/killa_xx" rel="noopener" data-goal="tg_click" data-place="footer">Написать в Telegram</a></li><li><a href="/presentation.html">Презентация решений</a></li><li><a href="/privacy/" aria-current="page">Конфиденциальность и cookie</a></li></ul></div>
+</div><p class="cookie-note">Сайт использует <a href="/privacy/#cookies">cookie Яндекс Метрики</a>.</p></div></footer>
+<aside class="dock" aria-label="Цена и связь"><b>139 440 ₽</b><a class="btn" href="tel:+79495382346" data-place="dock">Позвонить</a><a class="btn btn-secondary" href="https://t.me/killa_xx" rel="noopener" data-goal="tg_click" data-place="dock">Telegram<span class="vh"> — написать</span></a></aside>
+<script src="/assets/site.js?v=1665e6d7" defer></script>
 </body>
 </html>

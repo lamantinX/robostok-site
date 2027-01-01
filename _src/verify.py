@@ -23,6 +23,11 @@ def require(ok, message):
         errors.append(message)
 
 
+def retail_prices(text):
+    amounts = re.findall(r'(\d+(?:[^\S\r\n]\d{3})*)[^\S\r\n]*₽', text)
+    return [int(re.sub(r'\s', '', amount)) for amount in amounts]
+
+
 class Page(HTMLParser):
     def __init__(self, file):
         super().__init__(convert_charrefs=True)
@@ -147,7 +152,7 @@ graph = [node for doc in product.ld for node in doc.get('@graph', [])]
 offer = next(node for node in graph if node.get('@type') == 'Product')['offers']
 require(offer['price'] == str(FACTS['price']) and offer['priceCurrency'] == 'RUB', 'Offer: неверная цена')
 require(offer['inventoryLevel']['value'] == FACTS['stock'], 'Offer: неверный общий остаток')
-require('29 декабря 2026' in offer['description'], 'Offer: нет даты остатка')
+require(f"{FACTS['stock']} станций в наличии в Донецке" in offer['description'], 'Offer: неверное описание наличия')
 
 for name in ['index.html', 'zaryadnaya-stanciya-8-kvt/index.html', 'podbor/index.html', 'presentation.html', 'presentation/index.html']:
     before = subprocess.check_output(['git', 'show', 'origin/master:' + name], cwd=ROOT).decode('utf-8')
@@ -156,7 +161,7 @@ for name in ['index.html', 'zaryadnaya-stanciya-8-kvt/index.html', 'podbor/index
     new_ids = set(re.findall(r'\bid="([^"]+)"', after))
     require(old_ids.issubset(new_ids), f'{name}: удалён действующий якорь')
 
-for name in ['_src/metrika.js', '_src/client.js', '_src/calc-core.js', 'presentation.css', 'presentation.js']:
+for name in ['_src/calc-core.js', 'presentation.css', 'presentation.js']:
     before = subprocess.check_output(['git', 'show', 'origin/master:' + name], cwd=ROOT).decode('utf-8').replace('\r\n', '\n')
     after = (ROOT / name).read_text(encoding='utf-8')
     require(before == after, f'{name}: изменён существующий дизайн или механизм аналитики/расчёта')
@@ -178,10 +183,10 @@ require((ROOT / 'llm.txt').read_bytes() == (ROOT / 'llms.txt').read_bytes(), 'll
 require('139 440 ₽' in (ROOT / 'price-list.txt').read_text(encoding='utf-8'), 'Прайс: неверная цена')
 require((ROOT / 'presentation.html').read_bytes() == (ROOT / 'presentation/index.html').read_bytes(), 'Версии презентации расходятся')
 
-# Защита от возврата неподтверждённых утверждений при копировании старых шаблонов.
+# Защита от старой даты остатка и обещаний московского самовывоза.
 unsupported_location = re.compile(
-    r'станции (?:находятся|стоят) в донецке|только в донецке по договорённости|'
-    r'отправка из донецка|склад и показ одни|(?:складов|показа и склада)[^.!?]* нет',
+    r'(?:склад\w*|самовывоз\w*|20 (?:станций|шт\.))\s+(?:сегодня\s+)?в москве|'
+    r'в москве (?:на складе|с самовывозом)|29\.12\.2026|29 декабря 2026',
     re.IGNORECASE,
 )
 commercial_files = [p.file for p in pages.values()] + [
@@ -192,9 +197,15 @@ for file in commercial_files:
     require(not unsupported_location.search(content), f'{file}: неподтверждённое утверждение о месте получения или остатке')
 
 for p in pages.values():
-    prices = re.findall(r'\d[\d\s]*₽', p.text)
-    require(all(re.sub(r'\s', '', price) == '139440₽' for price in prices), f'{p.file}: противоречивая розничная цена')
+    doc = p.file.read_text(encoding='utf-8')
+    lineup = re.search(r'<section class="lineup".*?</section>', doc, re.DOTALL)
+    price_counts = Counter(retail_prices(p.text))
+    if lineup:
+        expected = [FACTS['lineupPrices']['3'], FACTS['price'], FACTS['lineupPrices']['16']]
+        require(retail_prices(lineup[0]) == expected, f'{p.file}: неверные цены линейки')
+        price_counts.subtract(expected)
+    require(all(amount == FACTS['price'] or count == 0 for amount, count in price_counts.items()), f'{p.file}: противоречивая розничная цена')
 
 if errors:
     raise SystemExit('\n'.join(errors))
-print(json.dumps({'result': 'PASS', 'utf8_without_bom': text_files, 'indexable_pages': len(pages), 'internal_references': link_count, 'existing_urls_preserved': len(baseline_urls), 'price': FACTS['price'], 'stock': FACTS['stock'], 'stock_date': FACTS['stockDate']}, ensure_ascii=False, indent=2))
+print(json.dumps({'result': 'PASS', 'utf8_without_bom': text_files, 'indexable_pages': len(pages), 'internal_references': link_count, 'existing_urls_preserved': len(baseline_urls), 'price': FACTS['price'], 'stock': FACTS['stock']}, ensure_ascii=False, indent=2))

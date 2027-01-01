@@ -26,8 +26,8 @@ export const dateShort = (iso) => iso.split('-').reverse().join('.');
 export const price = RS.num(F.price) + ' ₽';
 export const plural = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? b : c);
 export const stock = `${F.stock} ${plural(F.stock, 'станция', 'станции', 'станций')}`;
-export const STOCK_SHORT = `всего ${stock} на ${dateShort(F.stockDate)}`;
-export const STOCK_NOTE = `На ${dateRu(F.stockDate)} года доступно всего ${stock}. Остаток общий, не по городам: перед покупкой уточните по телефону.`;
+export const STOCK_SHORT = F.stock > 0 ? `${stock} в наличии` : 'Наличие уточняйте';
+export const STOCK_NOTE = F.stock > 0 ? `${STOCK_SHORT} в Донецке.` : 'Наличие уточняйте по телефону.';
 export const PRODUCT = '/zaryadnaya-stanciya-8-kvt/';
 /** Публичная публикация продавца о станции; это источник, а не контакт для заявки. */
 export const PRODUCT_POST = 'https://t.me/robostok/13';
@@ -37,10 +37,33 @@ export const hrs = (w) => RS.dur(RS.hours(w, 8000));
 
 export const call = (place, text = `Позвонить ${F.phone}`, cls = 'btn', extra = '') =>
   `<a class="${cls}" href="tel:${F.tel}" data-place="${place}"${extra}>${text}</a>`;
-/** Вторая ссылка рядом со звонком. Telegram показываем, только если владелец подтвердил контакт и вписал его в facts.json; иначе ведём в калькулятор. */
-export const tg = (place) => F.telegram
-  ? `<a href="https://t.me/${F.telegram}" rel="noopener" data-goal="telegram" data-place="${place}">Написать в Telegram</a>`
-  : '<a href="/#calculator">Рассчитать время работы</a>';
+export const tg = (place, cls = '', text = 'Написать в Telegram') =>
+  `<a class="${cls}" href="https://t.me/${F.telegramContact}" rel="noopener" data-goal="tg_click" data-place="${place}">${text}</a>`;
+export const seller = `${F.entity}, ИНН ${F.inn}`;
+export const leadLink = (url = '') => `<a href="${url}#delivery-request">Рассчитать доставку</a>`;
+export const leadForm = (place) => `<section class="sec cut" id="delivery-request" aria-labelledby="delivery-request-title">
+<div class="wrap">
+<div class="head"><h2 id="delivery-request-title">Заказать расчёт доставки или обратный звонок</h2><p>Введите данные, чтобы подготовить SMS продавцу. Отправьте сообщение в приложении SMS.</p></div>
+<form class="lead-form ym-disable-submit" data-lead data-place="${place}" data-tel="${F.tel}" hidden>
+<div class="lead-fields">
+<label>Имя<input class="ym-disable-keys" data-name type="text" autocomplete="given-name" maxlength="60" required></label>
+<label>Телефон<input class="ym-disable-keys" data-phone type="tel" autocomplete="tel" maxlength="24" required></label>
+<label>Город<input class="ym-disable-keys" data-city type="text" autocomplete="address-level2" maxlength="80" required></label>
+</div>
+<div class="lead-consent"><label><input class="ym-disable-keys" type="checkbox" required> Даю согласие на обработку персональных данных</label> <a href="/privacy/#lead-consent">Текст согласия</a></div>
+<button class="btn" type="submit">Подготовить SMS</button>
+<div class="ym-hide-content" data-draft hidden>
+<p role="status">Если текст не подставился, скопируйте его и отправьте на ${F.phone}.</p>
+<label>Текст SMS<textarea class="ym-disable-keys" rows="4" readonly></textarea></label>
+</div>
+</form>
+<noscript><p>Для подготовки SMS включите JavaScript. Вы также можете ${call('delivery-noscript', 'позвонить продавцу', '')}.</p></noscript>
+</div></section>`;
+export const lineup = () => `<section class="lineup" aria-labelledby="lineup-title">
+<h3 id="lineup-title">Станции Blue Carbon в наличии</h3>
+<ul>${[[3, F.lineupPrices[3]], [8, F.price], [16, F.lineupPrices[16]]].map(([capacity, amount]) =>
+  `<li${capacity === 8 ? ' class="featured"' : ''}><strong>${capacity === 8 ? `<a href="${PRODUCT}">8 кВт·ч</a> · флагман` : `${capacity} кВт·ч`}</strong><span>${RS.num(amount)} ₽</span></li>`).join('')}</ul>
+</section>`;
 export const FONTS = ['sofia-sans-condensed-750', 'golos-text-400', 'golos-text-600'].map((n) => `<link rel="preload" href="/assets/fonts/${n}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n');
 
 const SIZES = { 'u-powers-kuhnya': [1200, 1067, [480, 800, 1200]], 'u-powers-szadi': [1200, 1067, [480, 800, 1200]], 'u-powers-v-kvartire': [900, 675, [480, 900]], 'u-powers-ruchka': [900, 900, [480, 900]], 'u-powers-ekran': [900, 1200, [480, 900]], 'u-powers-speredi': [900, 1125, [480, 900]], 'sistema-v-shchitovoy': [1200, 800, [640, 1200]], magazin: [1200, 800, [640, 1200]] };
@@ -74,7 +97,7 @@ ${loads.map(([n, p, on]) => `<label class="pick"><input type="checkbox" value="$
 </fieldset>
 <div class="fields">
 <label>Другие приборы, Вт<input class="ym-disable-keys" data-extra type="number" min="0" max="50000" step="1" inputmode="numeric" placeholder="0"></label>
-<label>Свет отключили в<input data-start type="time" value="19:00"></label>
+<label>Свет отключили в<input class="ym-disable-keys" data-start type="time" value="19:00"></label>
 </div>
 </div>
 <div class="lcd">
@@ -88,6 +111,7 @@ ${loads.map(([n, p, on]) => `<label class="pick"><input type="checkbox" value="$
 ${call('calc', 'Обсудить мой набор приборов')}
 </div>
 </form>
+<div class="act calc-contact">${tg('calc-' + place, 'btn btn-secondary')}${leadLink('/kupit-zaryadnuyu-stanciyu/')}</div>
 <div class="how fine"><p>Формула: ${FORMULA}. Первая 0,9 учитывает, что батарею не разряжают до нуля, вторая — потери инвертора, 30 Вт — расход самой станции. Это допущения, а не замер. Холод, возраст батареи и режим техники меняют результат. Пуск мотора проверяют отдельно, <a href="/kak-vybrat-zaryadnuyu-stanciyu/#pusk">вот почему</a>.</p><p>Калькулятор считает запас энергии, а не допустимую мощность. 3 кВт в каталоге — максимум инвертора. Сколько станция может отдавать долго, каталог не указывает, поэтому мощную технику проверьте на показе.</p></div>
 </div>
 </section>`;
@@ -123,12 +147,10 @@ export const PAGES = {
 const NAV = ['Станция 8 кВт·ч', 'Как выбрать', 'Время работы', 'Квартира', 'Дом', 'Бизнес', 'Солнце'];
 export const next = (paths) => `<ul class="next">${paths.map((p) => `<li><a href="${p}">${PAGES[p][0]}</a><p>${PAGES[p][1]}</p></li>`).join('')}</ul>`;
 
-export const PICKUP = 'Показ и самовывоз в Донецке по договорённости.';
-export const SHIPPING = 'Отправка транспортной компанией по России по согласованию. До оплаты уточняем у перевозчика приём груза, тариф и сроки.';
+export const PICKUP = 'Показ и проверка под нагрузкой в Донецке по договорённости.';
+export const SHIPPING_SHORT = 'Отправка ТК по всей России (Белгород, Краснодар, Крым, Ростов, Москва и другие направления).';
+export const SHIPPING = `${SHIPPING_SHORT} Отправляем в обрешётке. До оплаты согласуем с вами тариф и сроки и уточняем приём груза у перевозчика.`;
 export const DELIVERY = `${PICKUP} ${SHIPPING}`;
-
-/** Плашка с наличием: общий остаток, без привязки к городу. */
-export const availability = () => `<p class="fine">Наличие: на ${dateRu(F.stockDate)} года доступно всего ${stock}. Остаток общий, не по городам. Перед покупкой уточните по телефону ${F.phone}.</p>`;
 
 export const AREA_SERVED = [
   { '@type': 'City', name: 'Донецк' },
@@ -204,7 +226,6 @@ export const ORG = {
   areaServed: AREA_SERVED,
   knowsAbout: ['зарядные станции', 'резервное электропитание', 'аккумуляторы LiFePO4', 'инверторы', 'солнечные электростанции', 'газовые котлы', 'скважинные насосы'],
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: F.tel, availableLanguage: 'ru' },
-  ...(F.telegram ? { sameAs: ['https://t.me/' + F.telegram] } : {}),
 };
 export const article = (p) => ({ '@type': 'Article', '@id': F.site + p.path + '#article', headline: p.h1, description: p.desc, inLanguage: 'ru', datePublished: p.published || F.updated, dateModified: F.updated, image: F.site + '/assets/img/u-powers-kuhnya.jpg', author: { '@id': F.site + '/#organization' }, publisher: { '@id': F.site + '/#organization' }, mainEntityOfPage: F.site + p.path, spatialCoverage: AREA_SERVED });
 export const plain = (s) => String(s).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&laquo;/g, '«').replace(/&raquo;/g, '»').replace(/&mdash;/g, '—').replace(/&minus;/g, '−').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -250,7 +271,7 @@ ${p.noindex ? '' : `<meta property="og:type" content="${p.og || 'website'}">
 <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 1)}
 </script>
-`}</head>
+`}${metrika()}</head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="top"><div class="wrap">
@@ -264,13 +285,13 @@ ${nbsp(p.body.includes('id="calculator"') ? p.body.replaceAll('href="/#calculato
 </main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/">${mark}Робосток</a><p>${nbsp('Зарядные станции и резервное электропитание. Донецк, отправка по России обсуждается по городу.')}</p>
-<p class="legal">${nbsp(`${F.entity}, ИНН ${F.inn}. Страница обновлена ${dateRu(p.updated || F.updated)} года.`)}</p></div>
+<p class="legal">${nbsp(seller)}</p><p class="legal">${nbsp(`Страница обновлена ${dateRu(p.updated || F.updated)} года.`)}</p></div>
 <div><ul>${links}</ul></div>
 <div><ul><li>${call('footer', F.phone, '')}</li><li>${tg('footer')}</li><li><a href="/presentation.html">Презентация решений</a></li><li><a href="/privacy/"${p.path === '/privacy/' ? ' aria-current="page"' : ''}>Конфиденциальность и cookie</a></li></ul></div>
-</div></div></footer>
-<aside class="dock" aria-label="Цена и звонок"><b>${price}</b>${call('dock', 'Позвонить')}</aside>
+</div>${YM ? '<p class="cookie-note">Сайт использует <a href="/privacy/#cookies">cookie Яндекс Метрики</a>.</p>' : ''}</div></footer>
+<aside class="dock" aria-label="Цена и связь"><b>${price}</b>${call('dock', 'Позвонить')}${tg('dock', 'btn btn-secondary', 'Telegram<span class="vh"> — написать</span>')}</aside>
 ${['assets/site.js', ...(p.scripts || [])].map((f) => `<script src="/${f}?v=${hash(f)}" defer></script>`).join('\n')}
-${metrika()}</body>
+</body>
 </html>
 `.replace(/ class=""/g, '');
 }

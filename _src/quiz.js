@@ -6,6 +6,7 @@
   var all = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
   var form = $('form'), steps = all('[data-step]'), LAST = steps.length, result = $('[data-result]'), extra = $('[data-extra]'),
       other = $('[data-other]'), err = $('[data-err]'), WH = 8000, NB = '\u00a0', now = 0, sent = {}, text = '';
+  var smsBody = '';
 
   /* Каждая цель квиза уходит один раз за просмотр, даже если человек возвращался назад. */
   function once(name) { if (!sent[name]) { sent[name] = 1; goal(name); } }
@@ -144,7 +145,7 @@
     var hoursLine = a.h ? 'по расчёту около ' + got + (note ? ' (без учёта: ' + note + ')' : '') : a.over ? 'мощность выше 3 кВт' : 'часы не посчитаны';
     var phone = root.dataset.phone, site = root.dataset.site;
     var brief = { fit: 'станция подходит', less: 'часов меньше, чем нужно', start: 'нужно проверить пусковой ток', no: 'станция не подходит' }[a.kind];
-    $('[data-sms]').href = 'sms:' + root.dataset.tel + '?&body=' + encodeURIComponent(plain('Здравствуйте! Мой расчёт на ' + site + ': ' + a.place.dataset.name + '; ' + a.names.join(', ') + '. Нагрузка ' + (a.w ? RS.num(a.w) + ' Вт' : 'не посчитана') + ', нужно ' + need + ', ' + hoursLine + '. Итог: ' + brief + '. Город: ' + a.city.dataset.name + ', ' + a.when.dataset.name + '.'));
+    smsBody = plain('Здравствуйте! Мой расчёт на ' + site + ': ' + a.place.dataset.name + '; ' + a.names.join(', ') + '. Нагрузка ' + (a.w ? RS.num(a.w) + ' Вт' : 'не посчитана') + ', нужно ' + need + ', ' + hoursLine + '. Итог: ' + brief + '. Город: ' + a.city.dataset.name + ', ' + a.when.dataset.name + '.');
     text = ['Расчёт для станции Blue Carbon U-Powers 8 кВт·ч', 'Где: ' + a.place.dataset.name, 'Приборы: ' + a.names.join(', '), 'Средняя нагрузка: ' + (a.w ? RS.num(a.w) + ' Вт' : 'не посчитана'), 'Нужно: ' + need + '; ' + hoursLine, 'Итог: ' + t + '.']
       .concat(why, $('[data-r=case]').hidden ? [] : [$('[data-r=case]').textContent], '', 'Что проверить до покупки:', all('[data-list] li').filter(function (li) { return !li.hidden; }).map(function (li) { return '- ' + li.textContent; }), '', $('[data-offer]').textContent, 'Робосток, ' + phone + ', ' + site)
       .map(plain).join('\n');
@@ -188,7 +189,11 @@
   all('[data-back]').forEach(function (b) { b.addEventListener('click', function () { history.back(); }); });
   $('[data-again]').addEventListener('click', function () { form.reset(); sync(); go(1); });
   $('[data-copy]').addEventListener('click', function () { goal('copy_click'); copy(); });
-  $('[data-sms]').addEventListener('click', function () { goal('sms_click'); });
+  $('[data-sms]').addEventListener('click', function (event) {
+    event.preventDefault();
+    goal('sms_click');
+    window.location.href = event.currentTarget.href + '?&body=' + encodeURIComponent(smsBody);
+  });
   $('[data-print]').addEventListener('click', function () { window.print(); });
   window.addEventListener('popstate', function (e) { if (e.state && e.state.q != null) show(allowed(e.state.q)); });
 

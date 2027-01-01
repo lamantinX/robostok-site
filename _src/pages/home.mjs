@@ -1,4 +1,4 @@
-import { F, RS, price, call, tg, img, calcWithOthers, faq, faqLd, next, end, hrs, DELIVERY, STOCK_NOTE, STOCK_SHORT, PRODUCT, AREA_SERVED, regionList, scenarioMatrix } from '../lib.mjs';
+import { F, RS, price, call, tg, img, calcWithOthers, faq, faqLd, next, end, hrs, DELIVERY, STOCK_NOTE, STOCK_SHORT, PRODUCT, AREA_SERVED, regionList, scenarioMatrix, PICKUP, SHIPPING_SHORT, leadLink, leadForm, lineup, seller } from '../lib.mjs';
 const updated = F.updated;
 
 const faqs = [
@@ -12,13 +12,14 @@ const faqs = [
 ];
 
 const body = `
-<div class="hero"><div class="hero-in">
+<div class="hero sales-hero"><div class="hero-in">
 <div class="hero-text">
 <h1>Резервное питание при отключениях: станция на <span class="nw">8 кВт·ч</span></h1>
 <p class="lead">Blue Carbon U-Powers питает приборы, включённые в её розетки: холодильник, роутер, свет. При средней нагрузке 125 Вт заряда хватает по расчёту примерно на ${hrs(125)}.</p>
 <p class="price"><b>${price}</b><span>${STOCK_SHORT}</span></p>
-<div class="act" data-hero-call>${call('hero')}<a href="#calculator">Рассчитать время работы</a><a href="/podbor/">Подобрать за 5 вопросов</a></div>
-<p class="fine">Показ и самовывоз в Донецке по договорённости. Отправка транспортной компанией по России — по согласованию. Доставку, подъём и подключение согласуем отдельно.</p>
+<div class="act sales-actions" data-hero-call>${call('hero')}${tg('hero', 'btn btn-secondary')}</div>
+<div class="act sales-links"><a href="#calculator">Рассчитать время работы</a><a href="/podbor/">Подобрать за 5 вопросов</a>${leadLink()}</div>
+<p class="fine sales-delivery">${PICKUP} ${SHIPPING_SHORT}</p>
 </div>
 <figure class="hero-photo">${img('u-powers-kuhnya', 'Станция Blue Carbon U-Powers 8 кВт·ч на кухне, экран включён', '(max-width:860px) 100vw, 50vw', true)}<figcaption>Реальная станция. На экране: вход 0 В, выход 230 В, питание идёт от батареи.</figcaption></figure>
 </div></div>
@@ -67,7 +68,7 @@ ${[['Роутер и свет', 65], ['Холодильник, роутер и �
 </div></section>
 
 <section class="sec cut" id="geo"><div class="wrap">
-<div class="head"><h2>Покупка и получение станции</h2><p>${DELIVERY}</p></div>
+<div class="head"><h2>Покупка и получение станции</h2><p>${DELIVERY}</p><p>${seller}</p></div>
 <div class="two">
 <div><h3>Направления для согласования</h3>${regionList()}</div>
 <div class="prose">
@@ -76,7 +77,9 @@ ${[['Роутер и свет', 65], ['Холодильник, роутер и �
 <p><a href="/kupit-zaryadnuyu-stanciyu/">Условия покупки и порядок отправки</a></p>
 </div>
 </div>
+${lineup()}
 </div></section>
+${leadForm('home')}
 
 <section class="sec" id="scenarios"><div class="wrap">
 <div class="head"><h2>Для квартиры, дома, дачи и бизнеса</h2><p>Одна станция закрывает несколько задач, но не все. Найдите свой сегмент в матрице сценариев.</p></div>

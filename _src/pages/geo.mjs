@@ -1,4 +1,4 @@
-import { F, price, call, tg, faq, faqLd, next, end, pageHead, regionList, scenarioMatrix, serviceLd, STOCK_NOTE, STOCK_SHORT, PICKUP, SHIPPING, DELIVERY, PRODUCT } from '../lib.mjs';
+import { F, price, call, tg, faq, faqLd, next, end, pageHead, regionList, scenarioMatrix, serviceLd, STOCK_NOTE, STOCK_SHORT, PICKUP, SHIPPING, DELIVERY, PRODUCT, SHIPPING_SHORT, leadLink, leadForm, lineup, seller } from '../lib.mjs';
 
 const buy = {
   path: '/kupit-zaryadnuyu-stanciyu/',
@@ -10,13 +10,13 @@ const buyFaqs = [
   ['Как обсудить отправку в мой город?', `При звонке назовите город или населённый пункт и удобный терминал, если уже выбрали. ${SHIPPING}`],
   ['Сколько станций в наличии?', STOCK_NOTE],
   ['Сколько стоит доставка и сколько она идёт?', 'Тариф и срок зависят от пункта назначения, перевозчика и параметров упакованного груза. Их уточняют до оплаты вместе с возможностью приёма груза.'],
-  ['Можно ли забрать станцию в Донецке самому?', `${PICKUP} Позвоните перед поездкой, чтобы согласовать время. Масса станции без упаковки — 68,6 кг.`],
+  ['Можно ли забрать станцию в Донецке самому?', `${PICKUP} Самовывоз согласуем заранее. Масса станции без упаковки — 68,6 кг.`],
   ['Какие условия оплаты, гарантии и возврата?', 'Оплату, гарантию и возврат согласуем до покупки и фиксируем в документах. Условия зависят от способа получения и комплекта.'],
   ['Что подойдёт для квартиры, дома, дачи и бизнеса?', 'Для розеточных приборов небольшой мощности — U-Powers 8 кВт·ч. Для скважинного насоса, септика, трёх фаз или долгих отключений подбирают <a href="/sistemy-rezervnogo-pitaniya/">стационарную систему</a>. Смотрите <a href="/rezervnoe-pitanie-kvartiry/">квартиру</a>, <a href="/rezervnoe-pitanie-doma/">дом</a>, <a href="/rezervnoe-pitanie-dachi/">дачу</a>, <a href="/rezervnoe-pitanie-kafe/">кафе</a> и <a href="/rezervnoe-pitanie-ofisa/">офис</a>.'],
 ];
-buy.body = `${pageHead(buy, `Blue Carbon U-Powers 8 кВт·ч стоит ${price}. ${STOCK_NOTE}`, `<div class="act" data-hero-call>${call('buy-hero')}${tg('buy-hero')}<a href="${PRODUCT}">Характеристики станции</a></div>`)}
+buy.body = `${pageHead(buy, `Blue Carbon U-Powers 8 кВт·ч стоит ${price}. ${STOCK_NOTE}`, `<div class="act sales-actions" data-hero-call>${call('buy-hero')}${tg('buy-hero', 'btn btn-secondary')}</div><div class="act sales-links"><a href="${PRODUCT}">Характеристики станции</a>${leadLink()}</div><p class="fine">${PICKUP} ${SHIPPING_SHORT}</p>`)}
 <section class="sec tint" id="geo"><div class="wrap">
-<div class="head"><h2>Показ, самовывоз и отправка по регионам</h2><p>${DELIVERY}</p></div>
+<div class="head"><h2>Показ, самовывоз и отправка по регионам</h2><p>${DELIVERY}</p><p>${seller}</p></div>
 <div class="two">
 <div><h3>Направления для согласования</h3>${regionList()}</div>
 <div><h3>Как согласовать отправку</h3><ol class="list">
@@ -26,7 +26,9 @@ buy.body = `${pageHead(buy, `Blue Carbon U-Powers 8 кВт·ч стоит ${pric
 </ol></div>
 </div>
 <p style="margin-top:24px"><a href="#scenarios">Подобрать оборудование под ваши приборы</a></p>
+${lineup()}
 </div></section>
+${leadForm('buy')}
 <section class="sec cut" id="scenarios"><div class="wrap">
 <div class="head"><h2>Что выбрать для ваших приборов</h2><p>От квартиры и дачи до общепита, монтажников и солнечных систем: сравните нагрузки и ограничения до покупки.</p></div>
 ${scenarioMatrix()}
