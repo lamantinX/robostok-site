@@ -3,12 +3,12 @@
   "brand": "Робосток",
   "phone": "+7 949 538-23-46",
   "tel": "+79495382346",
-  "telegram": "",
+  "telegramContact": "robostok",
   "entity": "ИП Орлов Дмитрий Валериевич",
   "inn": "930901079909",
   "price": 139440,
   "stock": 27,
-  "stockDate": "2026-12-29",
+  "lineupPrices": {"3": 95600, "16": 249500},
   "updated": "2026-12-30",
   "metrikaId": "115637304"
 }

@@ -2,7 +2,7 @@
 // Цена, остаток и телефон лежат в _src/facts.json. Папка _src на GitHub Pages не публикуется (Jekyll пропускает имена с «_»).
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, SRC, F, price, stock, dateRu, dateShort, hrs, layout, PRODUCT, PRODUCT_POST, MARK, DELIVERY, STOCK_NOTE, PAGES, hash, read } from './lib.mjs';
+import { ROOT, SRC, F, price, dateRu, hrs, layout, PRODUCT, PRODUCT_POST, MARK, DELIVERY, STOCK_NOTE, PAGES, hash, read } from './lib.mjs';
 import { deck } from './deck.mjs';
 
 const check = process.argv.includes('--check');
@@ -76,7 +76,8 @@ ${Object.entries(PAGES).map(([u, [n, d]]) => `- [${n}](${F.site}${u}): ${d}`).jo
 
 ## Контакты
 - Телефон: ${F.phone}
-${F.telegram ? `- Telegram: https://t.me/${F.telegram}\n` : ''}- Продавец: ${F.entity}, ИНН ${F.inn}
+- Telegram: https://t.me/${F.telegramContact}
+- Продавец: ${F.entity}, ИНН ${F.inn}
 `.replace(/\u00a0/g, ' ');
 put('llms.txt', llms); put('llm.txt', llms);
 

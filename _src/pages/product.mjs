@@ -1,4 +1,4 @@
-import { F, price, call, tg, img, calc, faq, faqLd, next, end, hrs, DELIVERY, STOCK_NOTE, STOCK_SHORT, PRODUCT, PRODUCT_POST, ORG, AREA_SERVED, regionList, scenarioMatrix } from '../lib.mjs';
+import { F, price, call, tg, img, calc, faq, faqLd, next, end, hrs, DELIVERY, STOCK_NOTE, STOCK_SHORT, PRODUCT, PRODUCT_POST, ORG, AREA_SERVED, regionList, scenarioMatrix, PICKUP, SHIPPING_SHORT, leadLink, leadForm, seller } from '../lib.mjs';
 const h1 = 'Blue Carbon U-Powers 8 кВт·ч';
 const updated = F.updated;
 const url = F.site + PRODUCT;
@@ -22,13 +22,14 @@ const faqs = [
 ];
 const p = { path: PRODUCT };
 const body = `
-<div class="hero tall"><div class="hero-in">
+<div class="hero tall sales-hero"><div class="hero-in">
 <div class="hero-text">
 <h1>Blue Carbon <span class="nw">U-Powers</span> <span class="nw">8 кВт·ч</span></h1>
 <p class="lead">Станция резервного питания с батареей LiFePO4. Холодильник 60 Вт, роутер 15 Вт и свет 50 Вт дают среднюю нагрузку 125 Вт. На ней заряда хватает по расчёту примерно на ${hrs(125)}.</p>
 <p class="price"><b>${price}</b><span>${STOCK_SHORT}</span></p>
-<div class="act" data-hero-call>${call('product-hero')}${tg('product-hero')}<a href="/podbor/">Подобрать за 5 вопросов</a></div>
-<p class="fine">Купить: показ и самовывоз в Донецке по договорённости. Отправка ТК по России по согласованию; тариф и сроки уточняются до оплаты.</p>
+<div class="act sales-actions" data-hero-call>${call('product-hero')}${tg('product-hero', 'btn btn-secondary')}</div>
+<div class="act sales-links"><a href="/podbor/">Подобрать за 5 вопросов</a>${leadLink()}</div>
+<p class="fine sales-delivery">${PICKUP} ${SHIPPING_SHORT}</p>
 <p class="fine">Расчёт: 8000 Вт·ч × 0,9 × 0,9 ÷ (125 + 30) Вт. Это оценка, а не замер. Цена за станцию. Доставку, подъём и подключение согласуем отдельно, оплату, гарантию и возврат — до покупки.</p>
 </div>
 <figure class="hero-photo">${img('u-powers-speredi', 'Blue Carbon U-Powers 8 кВт·ч, вид спереди: экран, выходы 24 В, колёса', '(max-width:860px) 100vw, 50vw', true)}<figcaption>Реальная станция в работе. Экран показывает 0 В на входе и 230 В на выходе.</figcaption></figure>
@@ -60,11 +61,12 @@ ${calc('product', { title: 'Посчитайте время для своих п
 </div>
 </div></section>
 <section class="sec cut" id="conditions"><div class="wrap">
-<div class="head"><h2>Цена, наличие и показ</h2></div>
+<div class="head"><h2>Цена, наличие и показ</h2><p>${seller}</p></div>
 <div class="two">
 <div class="prose"><p><strong>${price} за станцию.</strong> ${STOCK_NOTE}</p><p><a href="/price-list.txt">Прайс U-Powers и условия получения в текстовом виде</a>.</p><p>${DELIVERY}</p><p>В <a href="${PRODUCT_POST}" rel="noopener">публикации Робостока о U-Powers</a> — эта модель и пример для холодильника, роутера и света. Публикация продавца не подтверждает текущую цену или остаток. Действующие условия указаны на этой странице; время работы — расчётное, а не результат испытания.</p></div>
 <div><h3>Что уточнить при звонке</h3><ul class="list"><li>город и удобный терминал транспортной компании;</li><li>список приборов и сколько часов обычно нет света;</li><li>нужен ли показ в Донецке или отправка;</li><li>есть ли насос, котёл или трёхфазный ввод.</li></ul></div>
 </div></div></section>
+${leadForm('product')}
 <section class="sec tint" id="safety"><div class="wrap">
 <div class="head"><h2>Как подключать безопасно</h2></div>
 <div class="prose"><ul>

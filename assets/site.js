@@ -68,10 +68,42 @@ var RS = {
     run();
   });
 
-  /* Нижняя панель звонка прячется, пока на экране видна основная кнопка. */
+  all('[data-lead]').forEach(function (form) {
+    var name = $('[data-name]', form), phone = $('[data-phone]', form), city = $('[data-city]', form);
+    var draft = $('[data-draft]', form), draftText = $('textarea', draft);
+    form.addEventListener('input', function (event) {
+      if (event.target.matches('input')) event.target.setCustomValidity('');
+      draft.hidden = true;
+      draftText.value = '';
+    });
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var number = phone.value.trim(), digits = number.replace(/\D/g, '').length;
+      name.setCustomValidity(name.value.trim() ? '' : 'Укажите имя.');
+      city.setCustomValidity(city.value.trim() ? '' : 'Укажите город.');
+      phone.setCustomValidity(/^\+?[\d ()-]+$/.test(number) && digits >= 7 && digits <= 15 ? '' : 'Укажите номер телефона.');
+      if (!form.reportValidity()) return;
+
+      var message = [
+        'Здравствуйте! Нужен расчёт доставки или обратный звонок.',
+        'Имя: ' + name.value.trim(),
+        'Телефон: ' + number,
+        'Город: ' + city.value.trim(),
+        'Даю согласие на обработку этих данных для ответа на запрос.'
+      ].join('\n');
+      draftText.value = message;
+      draft.hidden = false;
+      goal('lead_form', form.dataset.place);
+      window.location.href = 'sms:' + form.dataset.tel + '?body=' + encodeURIComponent(message);
+    });
+    form.hidden = false;
+  });
+
+  /* Панель связи прячется, пока основные кнопки целиком видны. */
   var dock = $('.dock'), hero = $('[data-hero-call]');
   if (dock && hero && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { dock.classList.toggle('off', e[0].isIntersecting); }).observe(hero);
+    new IntersectionObserver(function (e) { dock.classList.toggle('off', e[0].intersectionRatio >= 1); },
+      { rootMargin: '-70px 0px 0px', threshold: 1 }).observe(hero);
   }
 
   /* Меню закрывается по Escape и по нажатию вне его. */
@@ -81,10 +113,6 @@ var RS = {
     document.addEventListener('click', function (e) { if (menu.open && (!menu.contains(e.target) || e.target.closest('.menu a'))) menu.open = false; });
   }
 
-  /* Цели Яндекс Метрики. RS_goal есть только при заданном metrikaId и молчит до согласия; звонки считает _src/metrika.js. */
+  /* RS_goal доступна при включённой Метрике. */
   function goal(name, place) { if (window.RS_goal) window.RS_goal(name, place); }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-goal]');
-    if (a) goal(a.dataset.goal, a.dataset.place);
-  });
 })();

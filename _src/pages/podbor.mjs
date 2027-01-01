@@ -1,4 +1,4 @@
-import { F, call, img, price, stock, dateShort, LOADS, LOADS_BIZ, FORMULA, PRODUCT, STOCK_NOTE, PICKUP, SHIPPING, DELIVERY } from '../lib.mjs';
+import { F, call, tg, img, price, STOCK_SHORT, LOADS, LOADS_BIZ, FORMULA, PRODUCT, STOCK_NOTE, PICKUP, SHIPPING, DELIVERY, leadLink } from '../lib.mjs';
 
 /* Ключи нужны скрипту, чтобы узнать набор «котёл, холодильник, свет» и приборы с тяжёлым пуском. */
 const KEYS = { 'Холодильник': 'fridge', 'Роутер': 'router', 'Свет, 5 светодиодных ламп': 'light', 'Газовый котёл с насосом': 'boiler', 'Холодильная витрина': 'case' };
@@ -54,11 +54,13 @@ ${step(5, 'Когда нужна станция?', 'Последний вопр�
 <div class="q-why" data-r="why"></div>
 <p class="note" data-r="case">Пример расчёта: котёл, холодильник, роутер и свет, 225 Вт — около 25 ч без подзарядки. Это оценка, а не результат испытания.</p>
 <p data-r="system" hidden><a href="/sistemy-rezervnogo-pitaniya/">Системы резервного питания большей мощности</a></p>
-<p class="price"><b>${price}</b><span>${F.stock > 0 ? `всего ${stock} на ${dateShort(F.stockDate)}, остаток общий` : 'наличие уточняйте по телефону'}</span></p>
+<p class="price"><b>${price}</b><span>${STOCK_SHORT}</span></p>
 <div class="q-act" data-hero-call>
 <a class="btn" href="tel:${F.tel}" data-place="quiz" data-call>Позвонить и записаться на показ</a>
-<a class="q-btn" href="sms:${F.tel}" data-sms>Отправить расчёт по SMS</a>
+${tg('quiz', 'q-btn')}
+<a class="q-btn ym-disable-tracklink" href="sms:${F.tel}" data-sms>Отправить расчёт по SMS</a>
 <button class="q-btn" type="button" data-copy>Скопировать расчёт</button>
+${leadLink('/kupit-zaryadnuyu-stanciyu/')}
 </div>
 <p class="fine" role="status" data-copied></p>
 <p class="fine"><span data-r="where"></span> <span data-r="when"></span> SMS откроется в вашем телефоне с готовым текстом, отправляете его вы сами.</p>
